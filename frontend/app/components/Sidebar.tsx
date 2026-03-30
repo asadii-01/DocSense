@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   LayoutDashboard,
   LibraryBig,
@@ -12,6 +12,7 @@ import {
   Shield,
   Plus
 } from "lucide-react";
+import { logout } from "@/lib/apiClient";
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -20,15 +21,21 @@ const navItems = [
   { href: "/document-viewer", label: "Document Viewer", icon: FileText },
 ];
 
-const bottomItems = [
-  { href: "/settings", label: "Settings", icon: Settings },
-  { href: "/", label: "Sign Out", icon: LogOut },
-];
+const bottomItems = [{ href: "/settings", label: "Settings", icon: Settings }];
 
 export default function Sidebar() {
   const pathname = usePathname();
+  const router = useRouter();
 
-  if (pathname === "/") return null;
+  function handleLogout() {
+    logout();
+    router.replace("/login");
+    router.refresh();
+  }
+
+  if (pathname === "/" || pathname === "/login" || pathname === "/signup") {
+    return null;
+  }
 
   return (
     <aside className="w-64 min-h-screen flex flex-col bg-white border-r border-slate-200 shrink-0 rounded-r-xl shadow-[2px_0_14px_rgba(0,0,0,0.02)] z-10">
@@ -110,6 +117,16 @@ export default function Sidebar() {
                 </li>
               );
             })}
+            <li>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all duration-200"
+              >
+                <LogOut className="w-5 h-5 shrink-0 text-slate-500" />
+                Sign Out
+              </button>
+            </li>
           </ul>
         </div>
       </div>

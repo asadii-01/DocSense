@@ -44,6 +44,39 @@ export interface HealthResponse {
   active_sessions: number;
 }
 
+export interface LoginRequest {
+  username: string;
+  password: string;
+}
+
+export interface SignupRequest {
+  username: string;
+  email: string;
+  password: string;
+  full_name: string;
+  company?: string;
+  role?: string;
+  company_department?: string;
+  location?: string;
+}
+
+export interface AuthToken {
+  access_token: string;
+  token_type: "bearer";
+}
+
+export interface UserResponse {
+  id: number;
+  username: string;
+  email: string;
+  full_name: string;
+  role?: string;
+  company_department?: string;
+  location?: string;
+  is_active: boolean;
+  created_at: string;
+}
+
 export interface ChatMessage {
   id: string;
   role: "user" | "assistant";

@@ -10,9 +10,31 @@ import type {
   CompanyListResponse,
   ResetResponse,
   HealthResponse,
+  LoginRequest,
+  SignupRequest,
+  AuthToken,
+  UserResponse,
 } from "./types";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+const AUTH_TOKEN_KEY = "docsense_access_token";
+const AUTH_COOKIE_KEY = "docsense_access_token";
+
+function buildCookie(token: string): string {
+  const secure =
+    typeof window !== "undefined" && window.location.protocol === "https:"
+      ? "; Secure"
+      : "";
+  return `${AUTH_COOKIE_KEY}=${encodeURIComponent(token)}; Path=/; Max-Age=${60 * 60 * 24 * 7}; SameSite=Lax${secure}`;
+}
+
+function clearCookie(): string {
+  const secure =
+    typeof window !== "undefined" && window.location.protocol === "https:"
+      ? "; Secure"
+      : "";
+  return `${AUTH_COOKIE_KEY}=; Path=/; Max-Age=0; SameSite=Lax${secure}`;
+}
 
 // Generate a unique session ID per browser tab
 let sessionId: string | null = null;
@@ -30,18 +52,48 @@ function getSessionId(): string {
   return sessionId;
 }
 
+export function getAuthToken(): string | null {
+  if (typeof window === "undefined") return null;
+  return localStorage.getItem(AUTH_TOKEN_KEY);
+}
+
+export function setAuthToken(token: string): void {
+  if (typeof window === "undefined") return;
+  localStorage.setItem(AUTH_TOKEN_KEY, token);
+  document.cookie = buildCookie(token);
+}
+
+export function clearAuthToken(): void {
+  if (typeof window === "undefined") return;
+  localStorage.removeItem(AUTH_TOKEN_KEY);
+  document.cookie = clearCookie();
+}
+
+export function logout(): void {
+  if (typeof window === "undefined") return;
+  clearAuthToken();
+  sessionStorage.removeItem("docsense_session_id");
+  sessionId = null;
+}
+
 async function apiFetch<T>(
   endpoint: string,
   options: RequestInit = {}
 ): Promise<T> {
   const url = `${API_BASE}${endpoint}`;
+  const existingHeaders = (options.headers as Record<string, string>) || {};
   const headers: Record<string, string> = {
     "X-Session-Id": getSessionId(),
-    ...(options.headers as Record<string, string>),
+    ...existingHeaders,
   };
 
+  const token = getAuthToken();
+  if (token && !headers.Authorization) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+
   // Only set Content-Type for non-FormData requests
-  if (!(options.body instanceof FormData)) {
+  if (!(options.body instanceof FormData) && !headers["Content-Type"]) {
     headers["Content-Type"] = "application/json";
   }
 
@@ -106,4 +158,32 @@ export async function resetSession(): Promise<ResetResponse> {
 /** GET /api/health — Health check */
 export async function healthCheck(): Promise<HealthResponse> {
   return apiFetch<HealthResponse>("/api/health");
+}
+
+/** POST /api/auth/register - Create user account */
+export async function signup(payload: SignupRequest): Promise<UserResponse> {
+  return apiFetch<UserResponse>("/api/auth/register", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+/** POST /api/auth/token - Exchange credentials for JWT */
+export async function login(payload: LoginRequest): Promise<AuthToken> {
+  const body = new URLSearchParams();
+  body.set("username", payload.username);
+  body.set("password", payload.password);
+
+  return apiFetch<AuthToken>("/api/auth/token", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded",
+    },
+    body: body.toString(),
+  });
+}
+
+/** GET /api/auth/me - Current user profile */
+export async function getCurrentUser(): Promise<UserResponse> {
+  return apiFetch<UserResponse>("/api/auth/me");
 }
