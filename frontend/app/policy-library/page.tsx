@@ -1,90 +1,51 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Search, Upload, Filter, Grid3X3, List } from "lucide-react";
 import PolicyCard from "../components/PolicyCard";
+import * as api from "@/lib/apiClient";
+import type { DocumentSummary } from "@/lib/types";
 
-const categories = ["All", "Privacy", "Security", "HR", "Compliance", "Legal"];
+const STATIC_CATEGORIES = ["All", "Privacy", "Security", "HR", "Compliance", "Legal"];
 
-const documents = [
-  {
-    title: "Global Information Security Policy",
-    company: "Microsoft",
-    pages: 142,
-    status: "compliant" as const,
-    category: "Security",
-    lastModified: "Updated 2 days ago",
-    size: "3.2 MB",
-  },
-  {
-    title: "Data Retention & Privacy Framework",
-    company: "Google",
-    pages: 89,
-    status: "review" as const,
-    category: "Privacy",
-    lastModified: "Updated 1 week ago",
-    size: "2.1 MB",
-  },
-  {
-    title: "Employee Remote Work Agreement",
-    company: "Meta",
-    pages: 34,
-    status: "compliant" as const,
-    category: "HR",
-    lastModified: "Updated 3 days ago",
-    size: "890 KB",
-  },
-  {
-    title: "Ethical Conduct & Anti-Bribery Policy",
-    company: "Apple",
-    pages: 67,
-    status: "risk" as const,
-    category: "Compliance",
-    lastModified: "Updated 2 weeks ago",
-    size: "1.8 MB",
-  },
-  {
-    title: "Terms of Use v3.2",
-    company: "OpenAI",
-    pages: 48,
-    status: "compliant" as const,
-    category: "Legal",
-    lastModified: "Updated yesterday",
-    size: "1.2 MB",
-  },
-  {
-    title: "Usage Policy & Restrictions",
-    company: "OpenAI",
-    pages: 32,
-    status: "compliant" as const,
-    category: "Compliance",
-    lastModified: "Updated 4 days ago",
-    size: "780 KB",
-  },
-  {
-    title: "Community Standards 2024",
-    company: "Meta",
-    pages: 156,
-    status: "review" as const,
-    category: "Legal",
-    lastModified: "Updated 5 days ago",
-    size: "4.1 MB",
-  },
-  {
-    title: "App Store Review Guidelines",
-    company: "Apple",
-    pages: 98,
-    status: "compliant" as const,
-    category: "Compliance",
-    lastModified: "Updated 1 week ago",
-    size: "2.8 MB",
-  },
-];
+function formatLastModified(value?: string): string {
+  if (!value) return "Unknown";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "Unknown";
+  return date.toLocaleDateString();
+}
 
 export default function PolicyLibraryPage() {
+  const router = useRouter();
   const [activeCategory, setActiveCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+  const [documents, setDocuments] = useState<DocumentSummary[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const loadDocuments = async () => {
+      try {
+        setIsLoading(true);
+        const response = await api.getDocuments();
+        setDocuments(response.documents);
+        setError(null);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Failed to load documents");
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    loadDocuments();
+  }, []);
+
+  const categories = useMemo(() => {
+    const dynamic = new Set(documents.map((doc) => doc.category));
+    return ["All", ...STATIC_CATEGORIES.filter((c) => dynamic.has(c))];
+  }, [documents]);
 
   const filteredDocs = documents.filter((doc) => {
     const matchesCategory =
@@ -172,8 +133,14 @@ export default function PolicyLibraryPage() {
 
       {/* Results Count */}
       <p className="text-[0.6875rem] font-medium uppercase tracking-[0.04em] text-on-surface-variant mb-4">
-        {filteredDocs.length} document{filteredDocs.length !== 1 ? "s" : ""} found
+        {isLoading
+          ? "Loading documents..."
+          : `${filteredDocs.length} document${filteredDocs.length !== 1 ? "s" : ""} found`}
       </p>
+
+      {error && (
+        <p className="text-sm text-error mb-4">Could not load documents: {error}</p>
+      )}
 
       {/* Document Grid */}
       <div
@@ -183,21 +150,22 @@ export default function PolicyLibraryPage() {
             : "space-y-3"
         }
       >
-        {filteredDocs.map((doc, i) => (
+        {filteredDocs.map((doc) => (
           <PolicyCard
-            key={i}
+            key={doc.id}
             title={doc.title}
             company={doc.company}
             pages={doc.pages}
             status={doc.status}
             category={doc.category}
-            lastModified={doc.lastModified}
+            lastModified={formatLastModified(doc.last_modified)}
             size={doc.size}
+            onClick={() => router.push(`/document-viewer?id=${encodeURIComponent(doc.id)}`)}
           />
         ))}
       </div>
 
-      {filteredDocs.length === 0 && (
+      {!isLoading && filteredDocs.length === 0 && (
         <div className="text-center py-16">
           <p className="text-on-surface-variant text-sm">
             No documents match your search criteria.

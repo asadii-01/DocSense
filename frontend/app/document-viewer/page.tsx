@@ -1,85 +1,64 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import {
   FileText,
   ChevronLeft,
   ChevronRight,
-  AlertTriangle,
-  CheckCircle,
-  Shield,
   BookOpen,
   ZoomIn,
   ZoomOut,
   Download,
 } from "lucide-react";
+import type { DocumentDetailResponse } from "@/lib/types";
+import * as api from "@/lib/apiClient";
 
-const documentSections = [
-  {
-    id: 1,
-    title: "1. Scope of Application",
-    content: `This Data Privacy & Security Policy ("Policy") establishes the framework and requirements for the collection, processing, storage, and transfer of personal data across all organizational units, subsidiaries, and third-party contractors operating under the authority of the Company.
-
-This Policy applies to all employees, contractors, consultants, temporaries, and other workers at the Company, including all personnel affiliated with third parties. This Policy applies to all equipment that is owned or leased by the Company.
-
-The scope extends to all forms of data processing, whether automated or manual, and covers data subjects across all jurisdictions in which the Company operates or offers services.`,
-    page: 1,
-  },
-  {
-    id: 2,
-    title: "2. Data Processing Principles",
-    content: `All processing of personal data shall adhere to the following fundamental principles:
-
-a) Lawfulness, Fairness, and Transparency: Personal data shall be processed lawfully, fairly, and in a transparent manner in relation to the data subject.
-
-b) Purpose Limitation: Personal data shall be collected for specified, explicit, and legitimate purposes and not further processed in a manner that is incompatible with those purposes.
-
-c) Data Minimization: Personal data shall be adequate, relevant, and limited to what is necessary in relation to the purposes for which they are processed.
-
-d) Accuracy: Personal data shall be accurate and, where necessary, kept up to date. Every reasonable step must be taken to ensure that personal data that are inaccurate are erased or rectified without delay.
-
-e) Storage Limitation: Personal data shall be kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed.`,
-    page: 2,
-  },
-  {
-    id: 3,
-    title: "4.2 Third-Party Processing",
-    content: `When personal data is transferred to or processed by third-party service providers, the following requirements apply:
-
-i) All third-party processors must enter into a Data Processing Agreement (DPA) that includes standard contractual clauses approved by the relevant supervisory authority.
-
-ii) Third-party processors shall be subject to regular audits (minimum annually) to verify compliance with data protection requirements.
-
-iii) Transfer of personal data to jurisdictions outside the European Economic Area (EEA) shall only occur where adequate safeguards are in place, including but not limited to Standard Contractual Clauses (SCCs), Binding Corporate Rules (BCRs), or adequacy decisions.
-
-iv) Any sub-processing arrangements must be pre-approved in writing by the data controller. The third-party processor remains fully liable for the acts and omissions of any sub-processor.`,
-    page: 4,
-    isHighlighted: true,
-  },
-  {
-    id: 4,
-    title: "5. Data Subject Rights",
-    content: `The Company shall implement processes to facilitate the exercise of the following data subject rights:
-
-a) Right of Access: Data subjects may request confirmation of whether their personal data is being processed and access to a copy of that data.
-
-b) Right to Rectification: Data subjects may request correction of inaccurate personal data or completion of incomplete data.
-
-c) Right to Erasure ("Right to be Forgotten"): Data subjects may request deletion of their personal data under certain circumstances.
-
-d) Right to Restriction of Processing: Data subjects may request restriction of processing under certain conditions.
-
-e) Right to Data Portability: Data subjects have the right to receive their personal data in a structured, commonly used, and machine-readable format.
-
-f) Right to Object: Data subjects may object to processing based on legitimate interests or direct marketing purposes.`,
-    page: 5,
-  },
-];
+function formatDate(value?: string): string {
+  if (!value) return "Unknown";
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? "Unknown" : date.toLocaleDateString();
+}
 
 export default function DocumentViewerPage() {
+  const searchParams = useSearchParams();
+  const documentId = searchParams.get("id");
   const [currentPage, setCurrentPage] = useState(1);
   const [zoom, setZoom] = useState(100);
-  const totalPages = 48;
+  const [documentData, setDocumentData] = useState<DocumentDetailResponse | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const loadDocument = async () => {
+      try {
+        setIsLoading(true);
+
+        let resolvedId = documentId;
+        if (!resolvedId) {
+          const list = await api.getDocuments();
+          resolvedId = list.documents[0]?.id;
+        }
+
+        if (!resolvedId) {
+          throw new Error("No documents available");
+        }
+
+        const detail = await api.getDocumentById(resolvedId);
+        setDocumentData(detail);
+        setCurrentPage(1);
+        setError(null);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Failed to load document");
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    loadDocument();
+  }, [documentId]);
+
+  const totalPages = documentData?.pages ?? 1;
 
   return (
     <div className="flex h-screen">
@@ -93,10 +72,10 @@ export default function DocumentViewerPage() {
             </div>
             <div>
               <h2 className="text-sm font-semibold text-on-surface">
-                Global Data Privacy Policy 2024.pdf
+                {documentData?.source_file || "Loading document..."}
               </h2>
               <p className="text-[0.65rem] text-on-surface-variant">
-                {totalPages} Pages • 2.4 MB • Google
+                {totalPages} Pages • {documentData?.size || "Unknown"} • {documentData?.company || "Unknown"}
               </p>
             </div>
           </div>
@@ -132,34 +111,30 @@ export default function DocumentViewerPage() {
             className="max-w-3xl mx-auto bg-surface-container-lowest rounded-xl shadow-ambient p-8 lg:p-10"
             style={{ fontSize: `${zoom}%` }}
           >
-            <h1 className="font-heading text-2xl font-bold text-primary mb-2">
-              Data Privacy & Security Framework
-            </h1>
-            <p className="text-xs text-on-surface-variant mb-8 border-b border-outline-variant/15 pb-4">
-              Effective Date: January 1, 2024 • Version 4.2 • Classification:
-              Confidential
-            </p>
-
-            {documentSections.map((section) => (
-              <div
-                key={section.id}
-                className={`mb-8 ${
-                  section.isHighlighted
-                    ? "bg-primary-fixed/10 -mx-4 px-4 py-4 rounded-lg border-l-3 border-primary"
-                    : ""
-                }`}
-              >
-                <h2 className="font-heading text-lg font-bold text-on-surface mb-3">
-                  {section.title}
-                </h2>
-                <div className="text-sm text-on-surface-variant leading-relaxed whitespace-pre-line">
-                  {section.content}
-                </div>
-                <p className="text-[0.6rem] text-outline mt-2">
-                  Page {section.page}
+            {isLoading && <p className="text-sm text-on-surface-variant">Loading document...</p>}
+            {error && <p className="text-sm text-error">Could not load document: {error}</p>}
+            {!isLoading && !error && documentData && (
+              <>
+                <h1 className="font-heading text-2xl font-bold text-primary mb-2">
+                  {documentData.title}
+                </h1>
+                <p className="text-xs text-on-surface-variant mb-8 border-b border-outline-variant/15 pb-4">
+                  Last updated: {formatDate(documentData.last_modified)}
                 </p>
-              </div>
-            ))}
+
+                {documentData.sections.map((section) => (
+                  <div key={section.id} className="mb-8" id={`section-${section.id}`}>
+                    <h2 className="font-heading text-lg font-bold text-on-surface mb-3">
+                      {section.title}
+                    </h2>
+                    <div className="text-sm text-on-surface-variant leading-relaxed whitespace-pre-line">
+                      {section.content}
+                    </div>
+                    <p className="text-[0.6rem] text-outline mt-2">Page {section.page}</p>
+                  </div>
+                ))}
+              </>
+            )}
           </div>
         </div>
 
@@ -194,9 +169,13 @@ export default function DocumentViewerPage() {
             Document Sections
           </h3>
           <div className="space-y-1">
-            {documentSections.map((section) => (
+            {(documentData?.sections || []).map((section) => (
               <button
                 key={section.id}
+                onClick={() => {
+                  const target = document.getElementById(`section-${section.id}`);
+                  target?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }}
                 className="w-full text-left flex items-center gap-2 px-3 py-2 rounded-lg text-xs hover:bg-surface-container-high transition-colors"
               >
                 <BookOpen className="w-3.5 h-3.5 text-on-surface-variant shrink-0" />

@@ -4,6 +4,8 @@ Exposes the RAG pipeline as a REST API for the Next.js frontend.
 """
 
 from pathlib import Path
+import base64
+from datetime import datetime
 from typing import Optional
 
 from fastapi import FastAPI, UploadFile, File, Depends, HTTPException
@@ -11,8 +13,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 
 from src.config import settings
-from src.database import engine, get_db
+from src.database import engine, get_db, ensure_user_table_columns
 from src.models_db import Base, User
+from src.ingestor import get_or_create_collection
 from api.models import (
     AskRequest,
     AskResponse,
@@ -22,12 +25,17 @@ from api.models import (
     IngestResponse,
     ResetResponse,
     Source,
+    DocumentListResponse,
+    DocumentSummary,
+    DocumentDetailResponse,
+    DocumentSection,
 )
 from api.sessions import session_store
 from api.auth import router as auth_router, get_current_user
 
 # Create database tables
 Base.metadata.create_all(bind=engine)
+ensure_user_table_columns()
 
 # Initialize FastAPI app
 app = FastAPI(
@@ -50,6 +58,165 @@ app.add_middleware(
 )
 
 app.include_router(auth_router)
+
+
+def _document_id(company: str, source_file: str) -> str:
+    raw = f"{company}||{source_file}".encode("utf-8")
+    return base64.urlsafe_b64encode(raw).decode("utf-8").rstrip("=")
+
+
+def _decode_document_id(document_id: str) -> tuple[str, str]:
+    padding = "=" * ((4 - len(document_id) % 4) % 4)
+    decoded = base64.urlsafe_b64decode((document_id + padding).encode("utf-8")).decode(
+        "utf-8"
+    )
+    company, source_file = decoded.split("||", maxsplit=1)
+    return company, source_file
+
+
+def _format_size(size_bytes: int) -> str:
+    if size_bytes < 1024:
+        return f"{size_bytes} B"
+    if size_bytes < 1024 * 1024:
+        return f"{size_bytes / 1024:.1f} KB"
+    return f"{size_bytes / (1024 * 1024):.1f} MB"
+
+
+def _find_document_file(source_file: str) -> Optional[Path]:
+    for candidate in [settings.UPLOADS_DIR / source_file, settings.PRELOADED_DIR / source_file]:
+        if candidate.exists():
+            return candidate
+    return None
+
+
+def _infer_category(source_file: str) -> str:
+    name = source_file.lower()
+    if "privacy" in name:
+        return "Privacy"
+    if "security" in name:
+        return "Security"
+    if "conduct" in name or "hr" in name:
+        return "HR"
+    if "terms" in name or "agreement" in name:
+        return "Legal"
+    return "Compliance"
+
+
+@app.get("/api/documents", response_model=DocumentListResponse)
+async def list_documents(
+    current_user: User = Depends(get_current_user), db: Session = Depends(get_db)
+):
+    """Return a normalized document list from all available company collections."""
+    app_instance = session_store.get_or_create(db, current_user)
+    documents: list[DocumentSummary] = []
+
+    for company in app_instance.get_available_companies():
+        collection = get_or_create_collection(company)
+        if collection.count() == 0:
+            continue
+
+        rows = collection.get(include=["metadatas"])
+        metadatas = rows.get("metadatas") or []
+
+        source_pages: dict[str, int] = {}
+        for meta in metadatas:
+            if not meta:
+                continue
+
+            source_file = str(meta.get("source_file", "Unknown"))
+            raw_page = meta.get("page", -1)
+            page_num = raw_page if isinstance(raw_page, int) else -1
+
+            if source_file not in source_pages:
+                source_pages[source_file] = page_num
+            else:
+                source_pages[source_file] = max(source_pages[source_file], page_num)
+
+        for source_file, max_page in source_pages.items():
+            file_path = _find_document_file(source_file)
+            size = _format_size(file_path.stat().st_size) if file_path else None
+            mtime = (
+                datetime.fromtimestamp(file_path.stat().st_mtime) if file_path else None
+            )
+            title = Path(source_file).stem.replace("_", " ").replace("-", " ").title()
+
+            documents.append(
+                DocumentSummary(
+                    id=_document_id(company, source_file),
+                    title=title,
+                    company=company,
+                    source_file=source_file,
+                    pages=max(max_page + 1, 1),
+                    size=size,
+                    category=_infer_category(source_file),
+                    status="compliant",
+                    last_modified=mtime,
+                )
+            )
+
+    documents.sort(key=lambda item: item.last_modified or datetime.min, reverse=True)
+    return DocumentListResponse(documents=documents)
+
+
+@app.get("/api/documents/{document_id}", response_model=DocumentDetailResponse)
+async def get_document_detail(
+    document_id: str,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Return reconstructed document sections grouped by source page."""
+    session_store.get_or_create(db, current_user)
+
+    try:
+        company, source_file = _decode_document_id(document_id)
+    except Exception:
+        raise HTTPException(status_code=400, detail="Invalid document id")
+
+    collection = get_or_create_collection(company)
+    rows = collection.get(where={"source_file": source_file}, include=["documents", "metadatas"])
+    docs = rows.get("documents") or []
+    metadatas = rows.get("metadatas") or []
+
+    if not docs:
+        raise HTTPException(status_code=404, detail="Document not found")
+
+    sections_by_page: dict[int | str, list[str]] = {}
+    for content, meta in zip(docs, metadatas):
+        raw_page = (meta or {}).get("page", "N/A")
+        page = raw_page + 1 if isinstance(raw_page, int) and raw_page >= 0 else "N/A"
+        sections_by_page.setdefault(page, []).append(content)
+
+    numeric_pages = sorted([p for p in sections_by_page.keys() if isinstance(p, int)])
+    non_numeric_pages = [p for p in sections_by_page.keys() if not isinstance(p, int)]
+    ordered_pages: list[int | str] = numeric_pages + non_numeric_pages
+
+    sections: list[DocumentSection] = []
+    for idx, page in enumerate(ordered_pages, start=1):
+        text = "\n\n".join(sections_by_page[page]).strip()
+        sections.append(
+            DocumentSection(
+                id=idx,
+                title=f"Page {page}" if isinstance(page, int) else f"Section {idx}",
+                content=text,
+                page=page,
+            )
+        )
+
+    file_path = _find_document_file(source_file)
+    size = _format_size(file_path.stat().st_size) if file_path else None
+    mtime = datetime.fromtimestamp(file_path.stat().st_mtime) if file_path else None
+    title = Path(source_file).stem.replace("_", " ").replace("-", " ").title()
+
+    return DocumentDetailResponse(
+        id=document_id,
+        title=title,
+        company=company,
+        source_file=source_file,
+        pages=max(len(numeric_pages), 1),
+        size=size,
+        last_modified=mtime,
+        sections=sections,
+    )
 
 
 @app.get("/api/companies", response_model=CompanyListResponse)

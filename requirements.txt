@@ -8,7 +8,7 @@ pydantic
 
 # Database and Authentication
 sqlalchemy
-passlib[bcrypt]
+pwdlib[argon2]
 pyjwt
 python-jose[cryptography]
 

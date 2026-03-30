@@ -14,6 +14,11 @@ import type {
   SignupRequest,
   AuthToken,
   UserResponse,
+  UserUpdateRequest,
+  PreferencesUpdateRequest,
+  PreferencesResponse,
+  DocumentListResponse,
+  DocumentDetailResponse,
 } from "./types";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
@@ -186,4 +191,38 @@ export async function login(payload: LoginRequest): Promise<AuthToken> {
 /** GET /api/auth/me - Current user profile */
 export async function getCurrentUser(): Promise<UserResponse> {
   return apiFetch<UserResponse>("/api/auth/me");
+}
+
+/** PATCH /api/auth/me - Update current user profile */
+export async function updateCurrentUser(
+  payload: UserUpdateRequest
+): Promise<UserResponse> {
+  return apiFetch<UserResponse>("/api/auth/me", {
+    method: "PATCH",
+    body: JSON.stringify(payload),
+  });
+}
+
+/** PATCH /api/auth/preferences - Update current user preferences */
+export async function updatePreferences(
+  payload: PreferencesUpdateRequest
+): Promise<PreferencesResponse> {
+  return apiFetch<PreferencesResponse>("/api/auth/preferences", {
+    method: "PATCH",
+    body: JSON.stringify(payload),
+  });
+}
+
+/** GET /api/documents - List available documents */
+export async function getDocuments(): Promise<DocumentListResponse> {
+  return apiFetch<DocumentListResponse>("/api/documents");
+}
+
+/** GET /api/documents/{id} - Document detail */
+export async function getDocumentById(
+  documentId: string
+): Promise<DocumentDetailResponse> {
+  return apiFetch<DocumentDetailResponse>(
+    `/api/documents/${encodeURIComponent(documentId)}`
+  );
 }

@@ -73,8 +73,69 @@ export interface UserResponse {
   role?: string;
   company_department?: string;
   location?: string;
-  is_active: boolean;
-  created_at: string;
+  selected_company?: string;
+  preferences?: UserPreferences;
+}
+
+export interface UserUpdateRequest {
+  full_name?: string;
+  email?: string;
+  role?: string;
+  company_department?: string;
+  location?: string;
+  selected_company?: string;
+}
+
+export interface UserPreferences {
+  twoFactor: boolean;
+  emailNotifications: boolean;
+  activityLog: boolean;
+  analytics: boolean;
+}
+
+export interface PreferencesUpdateRequest {
+  twoFactor?: boolean;
+  emailNotifications?: boolean;
+  activityLog?: boolean;
+  analytics?: boolean;
+}
+
+export interface PreferencesResponse {
+  preferences: UserPreferences;
+}
+
+export interface DocumentSummary {
+  id: string;
+  title: string;
+  company: string;
+  source_file: string;
+  pages: number;
+  size?: string;
+  category: string;
+  status: "compliant" | "review" | "risk" | "draft";
+  last_modified?: string;
+}
+
+export interface DocumentListResponse {
+  documents: DocumentSummary[];
+}
+
+export interface DocumentSection {
+  id: number;
+  title: string;
+  content: string;
+  page: number | string;
+}
+
+export interface DocumentDetailResponse {
+  id: string;
+  title: string;
+  company: string;
+  source_file: string;
+  pages: number;
+  size?: string;
+  last_modified?: string;
+  sections: DocumentSection[];
 }
 
 export interface ChatMessage {

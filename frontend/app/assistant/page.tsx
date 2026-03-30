@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { ChevronDown, RotateCcw, Plus } from "lucide-react";
 import ChatWindow from "../components/ChatWindow";
 import ChatInput from "../components/ChatInput";
@@ -8,13 +8,13 @@ import SourcePanel from "../components/SourcePanel";
 import type { ChatMessage } from "../components/ChatWindow";
 import * as api from "@/lib/apiClient";
 
-const demoCompanies = ["OpenAI", "Google", "Apple", "Microsoft", "Meta"];
-
 export default function AssistantPage() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [selectedCompany, setSelectedCompany] = useState<string>("");
   const [showCompanyDropdown, setShowCompanyDropdown] = useState(false);
+  const [companies, setCompanies] = useState<string[]>([]);
+  const [companyLoadError, setCompanyLoadError] = useState<string | null>(null);
   const [activeDocument, setActiveDocument] = useState<{
     name: string;
     pages: number;
@@ -23,6 +23,32 @@ export default function AssistantPage() {
   const [confidenceScore, setConfidenceScore] = useState<number | undefined>();
   const [relatedIntelligence, setRelatedIntelligence] = useState<string[]>([]);
 
+  useEffect(() => {
+    const loadInitialData = async () => {
+      try {
+        const [companyResp, userResp] = await Promise.all([
+          api.getCompanies(),
+          api.getCurrentUser(),
+        ]);
+        setCompanies(companyResp.companies);
+
+        if (userResp.selected_company) {
+          setSelectedCompany(userResp.selected_company);
+          setActiveDocument({
+            name: `${userResp.selected_company} Policy Documents`,
+            pages: 0,
+            size: "Unknown",
+          });
+        }
+      } catch (error) {
+        const message = error instanceof Error ? error.message : "Failed to load companies";
+        setCompanyLoadError(message);
+      }
+    };
+
+    loadInitialData();
+  }, []);
+
   const handleSelectCompany = async (company: string) => {
     setSelectedCompany(company);
     setShowCompanyDropdown(false);
@@ -30,16 +56,13 @@ export default function AssistantPage() {
       await api.selectCompany(company);
       setActiveDocument({
         name: `${company} Policy Documents`,
-        pages: 48,
-        size: "2.4 MB",
+        pages: 0,
+        size: "Unknown",
       });
-    } catch {
-      // If backend is not running, still set the UI state
-      setActiveDocument({
-        name: `${company} Policy Documents`,
-        pages: 48,
-        size: "2.4 MB",
-      });
+      setCompanyLoadError(null);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Failed to select company";
+      setCompanyLoadError(message);
     }
   };
 
@@ -73,35 +96,22 @@ export default function AssistantPage() {
             response.sources.slice(0, 3).map((s) => s.snippet)
           );
         }
-      } catch {
-        // Demo fallback when backend is not available
+      } catch (error) {
         const fallbackMsg: ChatMessage = {
           id: `assistant-${Date.now()}`,
           role: "assistant",
-          content: `Based on the ${selectedCompany || "selected company"}'s policy documents, here is what I found regarding your question:\n\nThe policies indicate that this matter is addressed in Section 4.2 of the relevant document. The key provisions state that users must comply with the applicable terms and any modifications should be reviewed with legal counsel.\n\nPlease note that for a complete analysis, ensure the backend server is running at localhost:8000.`,
-          sources: [
-            {
-              company: selectedCompany || "Company",
-              source_file: "policy_document.pdf",
-              page: 4,
-              snippet:
-                "Section 4.2 outlines the applicable provisions regarding this matter...",
-            },
-          ],
-          confidence_score: 85.2,
+          content:
+            error instanceof Error
+              ? `I could not complete your request: ${error.message}`
+              : "I could not complete your request due to a backend error.",
           timestamp: new Date(),
         };
         setMessages((prev) => [...prev, fallbackMsg]);
-        setConfidenceScore(85.2);
-        setRelatedIntelligence([
-          "Recent amendments suggest changes to compliance requirements in Q3 2024...",
-          "Related provisions in other documents may provide additional context...",
-        ]);
       } finally {
         setIsLoading(false);
       }
     },
-    [selectedCompany]
+    []
   );
 
   const handleFileUpload = async (file: File) => {
@@ -167,7 +177,7 @@ export default function AssistantPage() {
 
               {showCompanyDropdown && (
                 <div className="absolute top-full left-0 mt-1 w-48 bg-surface-container-lowest rounded-xl shadow-ambient-lg border border-outline-variant/15 py-1 z-50">
-                  {demoCompanies.map((company) => (
+                  {companies.map((company) => (
                     <button
                       key={company}
                       onClick={() => handleSelectCompany(company)}
@@ -180,9 +190,15 @@ export default function AssistantPage() {
                       {company}
                     </button>
                   ))}
+                  {companies.length === 0 && (
+                    <div className="px-4 py-2 text-xs text-outline">No companies available</div>
+                  )}
                 </div>
               )}
             </div>
+            {companyLoadError && (
+              <p className="text-xs text-error">{companyLoadError}</p>
+            )}
           </div>
 
           <div className="flex items-center gap-2">

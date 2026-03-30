@@ -16,6 +16,7 @@ class User(Base):
     role = Column(String, nullable=True)
     company_department = Column(String, nullable=True)
     location = Column(String, nullable=True)
+    preferences = Column(JSON, nullable=True)
 
     # Store RAG session state on the user account
     selected_company = Column(String, nullable=True)

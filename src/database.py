@@ -14,6 +14,21 @@ engine = create_engine(
 )
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
+
+
+def ensure_user_table_columns():
+    """Apply lightweight additive schema updates for existing SQLite DBs."""
+    with engine.connect() as conn:
+        rows = conn.exec_driver_sql("PRAGMA table_info(users)").fetchall()
+        if not rows:
+            return
+
+        columns = {row[1] for row in rows}
+        if "preferences" not in columns:
+            conn.exec_driver_sql("ALTER TABLE users ADD COLUMN preferences JSON")
+            conn.commit()
+
+
 def get_db():
     """Dependency to get a DB session."""
     db = SessionLocal()

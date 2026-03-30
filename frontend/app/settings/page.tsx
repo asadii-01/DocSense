@@ -1,47 +1,128 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import {
   User,
   ShieldCheck,
   Building,
-  Lock,
-  Smartphone,
   Info,
   Activity,
   Bell,
   Eye,
-  Settings,
   Briefcase,
   MapPin,
 } from "lucide-react";
+import * as api from "@/lib/apiClient";
+import type { PreferencesUpdateRequest } from "@/lib/types";
+
+const DEFAULT_TOGGLES = {
+  twoFactor: true,
+  emailNotifications: true,
+  activityLog: true,
+  analytics: false,
+};
 
 export default function SettingsPage() {
   // Profile State
   const [profileData, setProfileData] = useState({
-    fullName: "Alex Rivera",
-    email: "alex.rivera@emeraldinsights.com",
-    role: "Compliance Officer",
-    department: "Risk Management",
-    location: "San Francisco, CA",
-    company: "Emerald Insights Inc.",
+    fullName: "",
+    email: "",
+    role: "",
+    department: "",
+    location: "",
+    company: "",
   });
 
-  const [toggles, setToggles] = useState({
-    twoFactor: true,
-    emailNotifications: true,
-    activityLog: true,
-    analytics: false,
-  });
+  const [toggles, setToggles] = useState(DEFAULT_TOGGLES);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isSaving, setIsSaving] = useState(false);
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    const loadSettings = async () => {
+      try {
+        setIsLoading(true);
+        const user = await api.getCurrentUser();
+        setProfileData({
+          fullName: user.full_name || "",
+          email: user.email || "",
+          role: user.role || "",
+          department: user.company_department || "",
+          location: user.location || "",
+          company: user.selected_company || "",
+        });
+        setToggles({ ...DEFAULT_TOGGLES, ...(user.preferences || {}) });
+        setStatusMessage(null);
+      } catch (error) {
+        setStatusMessage(
+          error instanceof Error
+            ? `Failed to load user settings: ${error.message}`
+            : "Failed to load user settings"
+        );
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    loadSettings();
+  }, []);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setProfileData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleToggle = (key: keyof typeof toggles) => {
-    setToggles((prev) => ({ ...prev, [key]: !prev[key] }));
+  const handleSaveProfile = async () => {
+    try {
+      setIsSaving(true);
+      const updated = await api.updateCurrentUser({
+        full_name: profileData.fullName,
+        email: profileData.email,
+        role: profileData.role,
+        company_department: profileData.department,
+        location: profileData.location,
+        selected_company: profileData.company || undefined,
+      });
+
+      setProfileData((prev) => ({
+        ...prev,
+        fullName: updated.full_name || prev.fullName,
+        email: updated.email || prev.email,
+        role: updated.role || "",
+        department: updated.company_department || "",
+        location: updated.location || "",
+        company: updated.selected_company || "",
+      }));
+
+      setStatusMessage("Profile saved successfully.");
+    } catch (error) {
+      setStatusMessage(
+        error instanceof Error
+          ? `Failed to save profile: ${error.message}`
+          : "Failed to save profile"
+      );
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const handleToggle = async (key: keyof typeof toggles) => {
+    const next = { ...toggles, [key]: !toggles[key] };
+    setToggles(next);
+
+    try {
+      const payload = { [key]: next[key] } as PreferencesUpdateRequest;
+      await api.updatePreferences(payload);
+      setStatusMessage("Preferences updated.");
+    } catch (error) {
+      setToggles(toggles);
+      setStatusMessage(
+        error instanceof Error
+          ? `Failed to update preference: ${error.message}`
+          : "Failed to update preference"
+      );
+    }
   };
 
   return (
@@ -51,6 +132,12 @@ export default function SettingsPage() {
         <h2 className="text-xl font-heading font-bold text-[#003527] mb-6">
           User Settings
         </h2>
+        {isLoading && (
+          <p className="text-sm text-slate-600 mb-4">Loading settings...</p>
+        )}
+        {statusMessage && (
+          <p className="text-sm text-slate-700 mb-4">{statusMessage}</p>
+        )}
 
         {/* Profile Banner */}
         <div className="rounded-xl overflow-hidden relative shadow-sm ring-1 ring-black/5 bg-[#003527]">
@@ -153,8 +240,12 @@ export default function SettingsPage() {
             </div>
           </div>
 
-          <button className="w-full py-3 rounded-lg bg-[#f3f4f6] hover:bg-[#e5e7eb] text-slate-700 font-bold text-sm transition-all mt-auto flex items-center justify-center">
-            Save Changes
+          <button
+            onClick={handleSaveProfile}
+            disabled={isSaving}
+            className="w-full py-3 rounded-lg bg-[#f3f4f6] hover:bg-[#e5e7eb] text-slate-700 font-bold text-sm transition-all mt-auto flex items-center justify-center disabled:opacity-60"
+          >
+            {isSaving ? "Saving..." : "Save Changes"}
           </button>
         </div>
 

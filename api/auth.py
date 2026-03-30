@@ -8,11 +8,18 @@ from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
-from passlib.context import CryptContext
+from pwdlib import PasswordHash
 from jose import JWTError, jwt
 from src.database import get_db
 from src.models_db import User
-from api.models import UserCreate, UserResponse, Token
+from api.models import (
+    UserCreate,
+    UserResponse,
+    Token,
+    UserUpdateRequest,
+    PreferencesUpdateRequest,
+    PreferencesResponse,
+)
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -20,17 +27,26 @@ load_dotenv()
 SECRET_KEY = os.getenv("JWT_SECRET_KEY")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60 * 24 * 7  # 7 days
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+password_hash = PasswordHash.recommended()
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="api/auth/token")
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
 
+def default_preferences() -> dict[str, bool]:
+    return {
+        "twoFactor": True,
+        "emailNotifications": True,
+        "activityLog": True,
+        "analytics": False,
+    }
+
+
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    return pwd_context.verify(plain_password, hashed_password)
+    return password_hash.verify(plain_password, hashed_password)
 
 
 def get_password_hash(password: str) -> str:
-    return pwd_context.hash(password)
+    return password_hash.hash(password)
 
 
 def create_access_token(data: dict, expires_delta: Optional[timedelta] = None) -> str:
@@ -78,10 +94,12 @@ def register_user(user_req: UserCreate, db: Session = Depends(get_db)):
             status_code=400, detail="Username or email already registered"
         )
 
+    hash_pwd = get_password_hash(user_req.password)
+
     new_user = User(
         username=user_req.username,
         email=user_req.email,
-        hashed_password=get_password_hash(user_req.password),
+        hashed_password=hash_pwd,
         full_name=user_req.full_name,
         role=user_req.role,
         company_department=user_req.company_department,
@@ -116,3 +134,46 @@ def login_for_access_token(
 @router.get("/me", response_model=UserResponse)
 def get_me(current_user: User = Depends(get_current_user)):
     return current_user
+
+
+@router.patch("/me", response_model=UserResponse)
+def update_me(
+    request: UserUpdateRequest,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    updates = request.model_dump(exclude_unset=True, exclude_none=True)
+
+    new_email = updates.get("email")
+    if new_email and new_email != current_user.email:
+        existing = (
+            db.query(User)
+            .filter(User.email == new_email, User.id != current_user.id)
+            .first()
+        )
+        if existing:
+            raise HTTPException(status_code=400, detail="Email already registered")
+
+    for key, value in updates.items():
+        setattr(current_user, key, value)
+
+    db.commit()
+    db.refresh(current_user)
+    return current_user
+
+
+@router.patch("/preferences", response_model=PreferencesResponse)
+def update_preferences(
+    request: PreferencesUpdateRequest,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    current = current_user.preferences or {}
+    updates = request.model_dump(exclude_unset=True, exclude_none=True)
+    effective = {**default_preferences(), **current, **updates}
+
+    current_user.preferences = effective
+    db.commit()
+    db.refresh(current_user)
+
+    return PreferencesResponse(preferences=effective)
