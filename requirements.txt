@@ -1,0 +1,35 @@
+# DocSense - Python Dependencies
+# Core API
+fastapi
+uvicorn[standard]
+python-multipart
+python-dotenv
+pydantic
+
+# Database and Authentication
+sqlalchemy
+passlib[bcrypt]
+pyjwt
+python-jose[cryptography]
+
+# LangChain RAG Pipeline
+langchain
+langchain-text-splitters
+langchain-groq
+langchain-community
+langchain-classic
+
+# Embeddings (local, free)
+sentence-transformers
+
+# Vector Store (persistent)
+chromadb
+
+# LLM API
+groq
+
+# PDF Processing
+pypdf
+
+# CORS
+starlette

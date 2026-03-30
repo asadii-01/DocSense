@@ -1,0 +1,3302 @@
+{
+  "version": "2.9",
+  "children": [
+    {
+      "type": "frame",
+      "id": "qoDmm",
+      "x": 0,
+      "y": 0,
+      "name": "Body",
+      "width": 1280,
+      "fill": "#f8f9fbff",
+      "stroke": {
+        "align": "inside",
+        "thickness": 1
+      },
+      "layout": "vertical",
+      "padding": [
+        0,
+        0,
+        0,
+        256
+      ],
+      "children": [
+        {
+          "type": "frame",
+          "id": "fy5Bh",
+          "name": "Main Canvas",
+          "width": "fill_container",
+          "fill": "#f8f9fbff",
+          "stroke": {
+            "align": "inside",
+            "thickness": 1
+          },
+          "layout": "vertical",
+          "padding": [
+            0,
+            0,
+            5.75,
+            0
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "61lf1",
+              "name": "Header / Top Bar",
+              "width": "fill_container",
+              "fill": "#ffffffff",
+              "stroke": {
+                "align": "inside",
+                "thickness": 1
+              },
+              "effect": {
+                "type": "shadow",
+                "shadowType": "outer",
+                "color": "#0000000d",
+                "offset": {
+                  "x": 0,
+                  "y": 1
+                },
+                "blur": 1.75
+              },
+              "gap": 623.9199829101562,
+              "padding": [
+                16,
+                32
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "DoNaX",
+                  "name": "Heading 2",
+                  "stroke": {
+                    "align": "inside",
+                    "thickness": 1
+                  },
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "jdbpc",
+                      "name": "Text",
+                      "fill": "#003527ff",
+                      "textGrowth": "fixed-width-height",
+                      "width": 128.77000427246094,
+                      "height": 28,
+                      "content": "User Settings",
+                      "lineHeight": 1.4,
+                      "textAlignVertical": "middle",
+                      "fontFamily": "Manrope",
+                      "fontSize": 20,
+                      "fontWeight": "800",
+                      "letterSpacing": -0.5
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "tvIr2",
+                  "name": "Container",
+                  "stroke": {
+                    "align": "inside",
+                    "thickness": 1
+                  },
+                  "gap": 23.989999771118164,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "aYWlr",
+                      "name": "Container",
+                      "cornerRadius": 12,
+                      "stroke": {
+                        "align": "inside",
+                        "thickness": 1
+                      },
+                      "layout": "vertical",
+                      "padding": 8,
+                      "children": [
+                        {
+                          "type": "path",
+                          "id": "kQfyx",
+                          "name": "Icon",
+                          "geometry": "M0 17l0-2 2 0 0-7c0-1.38333 0.41667-2.6125 1.25-3.6875 0.83333-1.075 1.91667-1.77917 3.25-2.1125l0-0.7c0-0.41667 0.14583-0.77083 0.4375-1.0625 0.29167-0.29167 0.64583-0.4375 1.0625-0.4375 0.41667 0 0.77083 0.14583 1.0625 0.4375 0.29167 0.29167 0.4375 0.64583 0.4375 1.0625l0 0.7c1.33333 0.33333 2.41667 1.0375 3.25 2.1125 0.83333 1.075 1.25 2.30417 1.25 3.6875l0 7 2 0 0 2-16 0 0 0m8-7.5l0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0m0 10.5c-0.55 0-1.02083-0.19583-1.4125-0.5875-0.39167-0.39167-0.5875-0.8625-0.5875-1.4125l4 0c0 0.55-0.19583 1.02083-0.5875 1.4125-0.39167 0.39167-0.8625 0.5875-1.4125 0.5875l0 0m-4-5l8 0 0-7c0-1.1-0.39167-2.04167-1.175-2.825-0.78333-0.78333-1.725-1.175-2.825-1.175-1.1 0-2.04167 0.39167-2.825 1.175-0.78333 0.78333-1.175 1.725-1.175 2.825l0 7 0 0",
+                          "fill": "#064e3bff",
+                          "width": 16,
+                          "height": 20
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "LiTCg",
+                      "name": "Container",
+                      "stroke": {
+                        "align": "inside",
+                        "thickness": 1
+                      },
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "o7zXw",
+                          "name": "Container",
+                          "width": "fit_content(91.30000305175781)",
+                          "stroke": {
+                            "align": "inside",
+                            "thickness": 1
+                          },
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "v6Ofp",
+                              "name": "Container",
+                              "width": "fill_container",
+                              "stroke": {
+                                "align": "inside",
+                                "thickness": 1
+                              },
+                              "layout": "vertical",
+                              "alignItems": "end",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "cQ5aN",
+                                  "name": "Text",
+                                  "fill": "#003527ff",
+                                  "textGrowth": "fixed-width-height",
+                                  "width": 65,
+                                  "height": 16,
+                                  "content": "Alex Rivera",
+                                  "lineHeight": 1.3333333333333333,
+                                  "textAlign": "right",
+                                  "textAlignVertical": "middle",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 12,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "uremZ",
+                              "name": "Container",
+                              "width": "fill_container",
+                              "stroke": {
+                                "align": "inside",
+                                "thickness": 1
+                              },
+                              "layout": "vertical",
+                              "alignItems": "end",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "oOqTB",
+                                  "name": "Text",
+                                  "fill": "#404944ff",
+                                  "textGrowth": "fixed-width-height",
+                                  "width": 91.30000305175781,
+                                  "height": 15,
+                                  "content": "Compliance Officer",
+                                  "lineHeight": 1.5,
+                                  "textAlign": "right",
+                                  "textAlignVertical": "middle",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 10,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "VqBdl",
+                          "name": "User Profile",
+                          "clip": true,
+                          "width": 40,
+                          "height": 40,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "",
+                            "mode": "stretch"
+                          },
+                          "cornerRadius": 12,
+                          "stroke": {
+                            "align": "inside",
+                            "thickness": 1
+                          },
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#b0f0d6",
+                            "spread": 2
+                          },
+                          "layout": "none"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "fRLBM",
+              "name": "Content Area",
+              "width": "fill_container",
+              "height": 1038.25,
+              "stroke": {
+                "align": "inside",
+                "thickness": 1
+              },
+              "layout": "none",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "AqUuq",
+                  "x": 32,
+                  "y": 32,
+                  "name": "Profile Banner Section",
+                  "width": 960,
+                  "stroke": {
+                    "align": "inside",
+                    "thickness": 1
+                  },
+                  "layout": "vertical",
+                  "gap": -48,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "rNwBD",
+                      "name": "Gradient",
+                      "clip": true,
+                      "width": "fill_container",
+                      "height": 192,
+                      "fill": {
+                        "type": "gradient",
+                        "gradientType": "linear",
+                        "enabled": true,
+                        "rotation": -450,
+                        "size": {
+                          "height": 1
+                        },
+                        "colors": [
+                          {
+                            "color": "#003527ff",
+                            "position": 0
+                          },
+                          {
+                            "color": "#006c49ff",
+                            "position": 1
+                          }
+                        ]
+                      },
+                      "cornerRadius": 8,
+                      "stroke": {
+                        "align": "inside",
+                        "thickness": 1
+                      },
+                      "layout": "none"
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "ro9Li",
+                      "layoutPosition": "absolute",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Image",
+                      "opacity": 0.20000000298023224,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "",
+                        "mode": "fill"
+                      },
+                      "width": 960,
+                      "height": 272,
+                      "stroke": {
+                        "align": "inside",
+                        "thickness": 1
+                      }
+                    },
+                    {
+                      "type": "frame",
+                      "id": "cw1l1",
+                      "name": "Container",
+                      "width": "fill_container",
+                      "stroke": {
+                        "align": "inside",
+                        "thickness": 1
+                      },
+                      "gap": 24,
+                      "padding": [
+                        0,
+                        32
+                      ],
+                      "alignItems": "end",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "nyW8H",
+                          "name": "Container",
+                          "stroke": {
+                            "align": "inside",
+                            "thickness": 1
+                          },
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "xg1ZB",
+                              "name": "Alex Rivera Profile",
+                              "clip": true,
+                              "width": 128,
+                              "height": 128,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "",
+                                "mode": "stretch"
+                              },
+                              "cornerRadius": 8,
+                              "stroke": {
+                                "align": "inside",
+                                "thickness": 4,
+                                "fill": "#ffffffff"
+                              },
+                              "effect": [
+                                {
+                                  "type": "shadow",
+                                  "shadowType": "outer",
+                                  "color": "#0000001a",
+                                  "offset": {
+                                    "x": 0,
+                                    "y": 8
+                                  },
+                                  "blur": 8.75,
+                                  "spread": -6
+                                },
+                                {
+                                  "type": "shadow",
+                                  "shadowType": "outer",
+                                  "color": "#0000001a",
+                                  "offset": {
+                                    "x": 0,
+                                    "y": 20
+                                  },
+                                  "blur": 21.875,
+                                  "spread": -5
+                                }
+                              ],
+                              "layout": "none"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Oxg1y",
+                              "layoutPosition": "absolute",
+                              "x": 105.9800033569336,
+                              "y": 100,
+                              "name": "Background+Border",
+                              "fill": "#b0f0d6ff",
+                              "cornerRadius": 4,
+                              "stroke": {
+                                "align": "inside",
+                                "thickness": 2,
+                                "fill": "#ffffffff"
+                              },
+                              "layout": "vertical",
+                              "padding": 6,
+                              "layoutIncludeStroke": true,
+                              "children": [
+                                {
+                                  "type": "path",
+                                  "id": "UtwTJ",
+                                  "name": "Icon",
+                                  "geometry": "M4.43333 12.25l-1.10833-1.86667-2.1-0.46666 0.20417-2.15834-1.42917-1.63333 1.42917-1.63333-0.20417-2.15834 2.1-0.46666 1.10833-1.86667 1.98334 0.84583 1.98333-0.84583 1.10833 1.86667 2.1 0.46666-0.20416 2.15834 1.42916 1.63333-1.42916 1.63333 0.20416 2.15834-2.1 0.46666-1.10833 1.86667-1.98333-0.84583-1.98334 0.84583 0 0m1.37084-4.05417l3.29583-3.29583-0.81667-0.84583-2.47916 2.47916-1.25417-1.225-0.81667 0.81667 2.07084 2.07083 0 0",
+                                  "fill": "#002117ff",
+                                  "width": 12.833333015441895,
+                                  "height": 12.25
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "RYxqM",
+                          "name": "Container",
+                          "width": "fill_container",
+                          "stroke": {
+                            "align": "inside",
+                            "thickness": 1
+                          },
+                          "layout": "vertical",
+                          "gap": 4,
+                          "padding": [
+                            0,
+                            0,
+                            8,
+                            0
+                          ],
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "pY6vL",
+                              "name": "Container",
+                              "width": "fill_container",
+                              "stroke": {
+                                "align": "inside",
+                                "thickness": 1
+                              },
+                              "gap": 12,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "DxUcd",
+                                  "name": "Heading 1",
+                                  "stroke": {
+                                    "align": "inside",
+                                    "thickness": 1
+                                  },
+                                  "layout": "vertical",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "D23oj",
+                                      "name": "Text",
+                                      "fill": "#003527ff",
+                                      "textGrowth": "fixed-width-height",
+                                      "width": 163.1300048828125,
+                                      "height": 36,
+                                      "content": "Alex Rivera",
+                                      "lineHeight": 1.2,
+                                      "textAlignVertical": "middle",
+                                      "fontFamily": "Manrope",
+                                      "fontSize": 30,
+                                      "fontWeight": "800"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "BDpJw",
+                                  "name": "Background",
+                                  "fill": "#b0f0d6ff",
+                                  "cornerRadius": 12,
+                                  "stroke": {
+                                    "align": "inside",
+                                    "thickness": 1
+                                  },
+                                  "layout": "vertical",
+                                  "padding": [
+                                    4,
+                                    12
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "hrM3O",
+                                      "name": "Text",
+                                      "fill": "#0b513dff",
+                                      "textGrowth": "fixed-width-height",
+                                      "width": 42.95000076293945,
+                                      "height": 15,
+                                      "content": "Active",
+                                      "lineHeight": 1.5,
+                                      "textAlignVertical": "middle",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 10,
+                                      "fontWeight": "600",
+                                      "letterSpacing": 1
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Tl4aq",
+                              "name": "Container",
+                              "width": "fill_container",
+                              "stroke": {
+                                "align": "inside",
+                                "thickness": 1
+                              },
+                              "layout": "vertical",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "cVatb",
+                                  "name": "Text",
+                                  "fill": "#404944ff",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Senior Compliance Officer & Risk Strategist",
+                                  "lineHeight": 1.5,
+                                  "textAlignVertical": "middle",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 16,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "mEirU",
+                          "name": "Container",
+                          "stroke": {
+                            "align": "inside",
+                            "thickness": 1
+                          },
+                          "gap": 12,
+                          "padding": [
+                            0,
+                            0,
+                            8,
+                            0
+                          ],
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "gW2FY",
+                              "name": "Button",
+                              "fill": "#6cf8bbff",
+                              "cornerRadius": 8,
+                              "stroke": {
+                                "align": "inside",
+                                "thickness": 1
+                              },
+                              "gap": 8,
+                              "padding": [
+                                10,
+                                20
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "TgP10",
+                                  "name": "Container",
+                                  "stroke": {
+                                    "align": "inside",
+                                    "thickness": 1
+                                  },
+                                  "layout": "vertical",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "path",
+                                      "id": "7HbEu",
+                                      "name": "Icon",
+                                      "geometry": "M1.33333 14c-0.36667 0-0.68056-0.13055-0.94166-0.39167-0.26111-0.26111-0.39167-0.575-0.39167-0.94166l0-6.66667c0-0.36667 0.13056-0.68056 0.39167-0.94167 0.26111-0.26111 0.575-0.39167 0.94166-0.39166l2 0 0 1.33333-2 0 0 0 0 0 0 6.66667 0 0 0 0 8 0 0 0 0 0 0-6.66667 0 0 0 0-2 0 0-1.33333 2 0c0.36667 0 0.68056 0.13056 0.94167 0.39166 0.26111 0.26111 0.39167 0.575 0.39167 0.94167l0 6.66667c0 0.36667-0.13056 0.68056-0.39167 0.94166-0.26111 0.26111-0.575 0.39167-0.94167 0.39167l-8 0 0 0m3.33334-4l0-7.45-1.06667 1.06667-0.93333-0.95 2.66666-2.66667 2.66667 2.66667-0.93333 0.95-1.06667-1.06667 0 7.45-1.33333 0 0 0",
+                                      "fill": "#00714dff",
+                                      "width": 10.666666984558105,
+                                      "height": 14
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "qcWJ6",
+                                  "name": "Text",
+                                  "fill": "#00714dff",
+                                  "textGrowth": "fixed-width-height",
+                                  "width": 106.2699966430664,
+                                  "height": 20,
+                                  "content": "Share Analytics",
+                                  "lineHeight": 1.4285714285714286,
+                                  "textAlign": "center",
+                                  "textAlignVertical": "middle",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 14,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "GiGNJ",
+                              "name": "Button",
+                              "fill": "#003527ff",
+                              "cornerRadius": 8,
+                              "stroke": {
+                                "align": "inside",
+                                "thickness": 1
+                              },
+                              "gap": 8,
+                              "padding": [
+                                10,
+                                20
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "t81nc",
+                                  "name": "Container",
+                                  "stroke": {
+                                    "align": "inside",
+                                    "thickness": 1
+                                  },
+                                  "layout": "vertical",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "path",
+                                      "id": "SGsDE",
+                                      "name": "Icon",
+                                      "geometry": "M1.33333 10.66667l0.95 0 6.51667-6.51667-0.95-0.95-6.51667 6.51667 0 0.95 0 0m-1.33333 1.33333l0-2.83333 8.8-8.78334c0.13333-0.12222 0.28056-0.21667 0.44167-0.28333 0.16111-0.06667 0.33055-0.1 0.50833-0.1 0.17778 0 0.35 0.03333 0.51667 0.1 0.16667 0.06667 0.31111 0.16667 0.43333 0.3l0.91667 0.93333c0.13333 0.12222 0.23056 0.26667 0.29166 0.43334 0.06111 0.16667 0.09167 0.33333 0.09167 0.5 0 0.17778-0.03055 0.34722-0.09167 0.50833-0.06111 0.16111-0.15833 0.30833-0.29166 0.44167l-8.78334 8.78333-2.83333 0 0 0m10.66667-9.73333l0 0-0.93334-0.93334 0 0 0.93334 0.93334 0 0m-2.35 1.41666l-0.46667-0.48333 0 0 0.95 0.95 0 0-0.48333-0.46667 0 0",
+                                      "fill": "#ffffffff",
+                                      "width": 12,
+                                      "height": 12
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "diAgX",
+                                  "name": "Text",
+                                  "fill": "#ffffffff",
+                                  "textGrowth": "fixed-width-height",
+                                  "width": 73.27999877929688,
+                                  "height": 20,
+                                  "content": "Edit Profile",
+                                  "lineHeight": 1.4285714285714286,
+                                  "textAlign": "center",
+                                  "textAlignVertical": "middle",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 14,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "xTdnx",
+                  "x": 32,
+                  "y": 352,
+                  "name": "Grid Layout for Settings Cards",
+                  "width": 960,
+                  "height": 375,
+                  "stroke": {
+                    "align": "inside",
+                    "thickness": 1
+                  },
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "C9lU1",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Card 1: Personal Information",
+                      "width": 298.6600036621094,
+                      "fill": "#ffffffff",
+                      "cornerRadius": 8,
+                      "stroke": {
+                        "align": "inside",
+                        "thickness": 1,
+                        "fill": "#00000000"
+                      },
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#0000000d",
+                        "offset": {
+                          "x": 0,
+                          "y": 1
+                        },
+                        "blur": 1.75
+                      },
+                      "layout": "vertical",
+                      "gap": 32,
+                      "padding": 32,
+                      "layoutIncludeStroke": true,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "eREev",
+                          "name": "Container",
+                          "width": "fill_container",
+                          "stroke": {
+                            "align": "inside",
+                            "thickness": 1
+                          },
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "TAkhR",
+                              "name": "Background",
+                              "fill": "#ecfdf5ff",
+                              "cornerRadius": 4,
+                              "stroke": {
+                                "align": "inside",
+                                "thickness": 1
+                              },
+                              "layout": "vertical",
+                              "padding": 8,
+                              "children": [
+                                {
+                                  "type": "path",
+                                  "id": "VCGJP",
+                                  "name": "Icon",
+                                  "geometry": "M8 8c-1.1 0-2.04167-0.39167-2.825-1.175-0.78333-0.78333-1.175-1.725-1.175-2.825 0-1.1 0.39167-2.04167 1.175-2.825 0.78333-0.78333 1.725-1.175 2.825-1.175 1.1 0 2.04167 0.39167 2.825 1.175 0.78333 0.78333 1.175 1.725 1.175 2.825 0 1.1-0.39167 2.04167-1.175 2.825-0.78333 0.78333-1.725 1.175-2.825 1.175l0 0m-8 8l0-2.8c0-0.56667 0.14583-1.0875 0.4375-1.5625 0.29167-0.475 0.67917-0.8375 1.1625-1.0875 1.03333-0.51667 2.08333-0.90417 3.15-1.1625 1.06667-0.25833 2.15-0.3875 3.25-0.3875 1.1 0 2.18333 0.12917 3.25 0.3875 1.06667 0.25833 2.11667 0.64583 3.15 1.1625 0.48333 0.25 0.87083 0.6125 1.1625 1.0875 0.29167 0.475 0.4375 0.99583 0.4375 1.5625l0 2.8-16 0 0 0m2-2l12 0 0-0.8c0-0.18333-0.04583-0.35-0.1375-0.5-0.09167-0.15-0.2125-0.26667-0.3625-0.35-0.9-0.45-1.80833-0.7875-2.725-1.0125-0.91667-0.225-1.84167-0.3375-2.775-0.3375-0.93333 0-1.85833 0.1125-2.775 0.3375-0.91667 0.225-1.825 0.5625-2.725 1.0125-0.15 0.08333-0.27083 0.2-0.3625 0.35-0.09167 0.15-0.1375 0.31667-0.1375 0.5l0 0.8 0 0m6-8c0.55 0 1.02083-0.19583 1.4125-0.5875 0.39167-0.39167 0.5875-0.8625 0.5875-1.4125 0-0.55-0.19583-1.02083-0.5875-1.4125-0.39167-0.39167-0.8625-0.5875-1.4125-0.5875-0.55 0-1.02083 0.19583-1.4125 0.5875-0.39167 0.39167-0.5875 0.8625-0.5875 1.4125 0 0.55 0.19583 1.02083 0.5875 1.4125 0.39167 0.39167 0.8625 0.5875 1.4125 0.5875l0 0m0-2l0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0m0 10l0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0",
+                                  "fill": "#006c49ff",
+                                  "width": 16,
+                                  "height": 16
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "WyR7I",
+                              "name": "Heading 3",
+                              "stroke": {
+                                "align": "inside",
+                                "thickness": 1
+                              },
+                              "layout": "vertical",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "X1FAG",
+                                  "name": "Text",
+                                  "fill": "#003527ff",
+                                  "textGrowth": "fixed-width-height",
+                                  "width": 162.66000366210938,
+                                  "height": 24,
+                                  "content": "Personal Information",
+                                  "lineHeight": 1.5,
+                                  "textAlignVertical": "middle",
+                                  "fontFamily": "Manrope",
+                                  "fontSize": 16,
+                                  "fontWeight": "700"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ogBrF",
+                          "name": "Container",
+                          "width": "fill_container",
+                          "stroke": {
+                            "align": "inside",
+                            "thickness": 1
+                          },
+                          "layout": "vertical",
+                          "gap": 24,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "Uc21A",
+                              "name": "Container",
+                              "width": "fill_container",
+                              "stroke": {
+                                "align": "inside",
+                                "thickness": 1
+                              },
+                              "layout": "vertical",
+                              "gap": 4,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "gtkSf",
+                                  "name": "Label",
+                                  "width": "fill_container",
+                                  "stroke": {
+                                    "align": "inside",
+                                    "thickness": 1
+                                  },
+                                  "layout": "vertical",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "sUvpO",
+                                      "name": "Text",
+                                      "fill": "#404944ff",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "Email Address",
+                                      "lineHeight": 1.5,
+                                      "textAlignVertical": "middle",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 10,
+                                      "fontWeight": "600",
+                                      "letterSpacing": 1
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "bPHaL",
+                                  "name": "Container",
+                                  "width": "fill_container",
+                                  "stroke": {
+                                    "align": "inside",
+                                    "thickness": 1
+                                  },
+                                  "layout": "vertical",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "upro3",
+                                      "name": "Text",
+                                      "fill": "#191c1eff",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "alex.rivera@emeraldinsights.ai",
+                                      "lineHeight": 1.5,
+                                      "textAlignVertical": "middle",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 16,
+                                      "fontWeight": "500"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "1T3nl",
+                              "name": "Container",
+                              "width": "fill_container",
+                              "stroke": {
+                                "align": "inside",
+                                "thickness": 1
+                              },
+                              "layout": "vertical",
+                              "gap": 4,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "baZ0u",
+                                  "name": "Label",
+                                  "width": "fill_container",
+                                  "stroke": {
+                                    "align": "inside",
+                                    "thickness": 1
+                                  },
+                                  "layout": "vertical",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "2rzXM",
+                                      "name": "Text",
+                                      "fill": "#404944ff",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "Phone Number",
+                                      "lineHeight": 1.5,
+                                      "textAlignVertical": "middle",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 10,
+                                      "fontWeight": "600",
+                                      "letterSpacing": 1
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "5D3uK",
+                                  "name": "Container",
+                                  "width": "fill_container",
+                                  "stroke": {
+                                    "align": "inside",
+                                    "thickness": 1
+                                  },
+                                  "layout": "vertical",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "PtoLg",
+                                      "name": "Text",
+                                      "fill": "#191c1eff",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "+1 (555) 234-9012",
+                                      "lineHeight": 1.5,
+                                      "textAlignVertical": "middle",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 16,
+                                      "fontWeight": "500"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "evB4G",
+                              "name": "Container",
+                              "width": "fill_container",
+                              "stroke": {
+                                "align": "inside",
+                                "thickness": 1
+                              },
+                              "layout": "vertical",
+                              "gap": 4,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "kELLK",
+                                  "name": "Label",
+                                  "width": "fill_container",
+                                  "stroke": {
+                                    "align": "inside",
+                                    "thickness": 1
+                                  },
+                                  "layout": "vertical",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "lTYD5",
+                                      "name": "Text",
+                                      "fill": "#404944ff",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "Location",
+                                      "lineHeight": 1.5,
+                                      "textAlignVertical": "middle",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 10,
+                                      "fontWeight": "600",
+                                      "letterSpacing": 1
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "2cZdU",
+                                  "name": "Container",
+                                  "width": "fill_container",
+                                  "stroke": {
+                                    "align": "inside",
+                                    "thickness": 1
+                                  },
+                                  "layout": "vertical",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "OGbod",
+                                      "name": "Text",
+                                      "fill": "#191c1eff",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "London, United Kingdom",
+                                      "lineHeight": 1.5,
+                                      "textAlignVertical": "middle",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 16,
+                                      "fontWeight": "500"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "TL0mO",
+                              "name": "Container",
+                              "width": "fill_container",
+                              "stroke": {
+                                "align": "inside",
+                                "thickness": 1
+                              },
+                              "layout": "vertical",
+                              "padding": [
+                                16,
+                                0,
+                                0,
+                                0
+                              ],
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "GsfiR",
+                                  "name": "Button",
+                                  "stroke": {
+                                    "align": "inside",
+                                    "thickness": 1
+                                  },
+                                  "gap": 4,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "e3vuk",
+                                      "name": "Text",
+                                      "fill": "#006c49ff",
+                                      "textGrowth": "fixed-width-height",
+                                      "width": 155.97000122070312,
+                                      "height": 20,
+                                      "content": "Update Contact Details",
+                                      "lineHeight": 1.4285714285714286,
+                                      "textAlign": "center",
+                                      "textAlignVertical": "middle",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 14,
+                                      "fontWeight": "600"
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "FMMsF",
+                                      "name": "Container",
+                                      "stroke": {
+                                        "align": "inside",
+                                        "thickness": 1
+                                      },
+                                      "layout": "vertical",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "path",
+                                          "id": "KwvCm",
+                                          "name": "Icon",
+                                          "geometry": "M2.68333 3.5l-2.68333-2.68333 0.81667-0.81667 3.5 3.5-3.5 3.5-0.81667-0.81667 2.68333-2.68333 0 0",
+                                          "fill": "#006c49ff",
+                                          "width": 4.316666603088379,
+                                          "height": 7
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "opUJI",
+                      "x": 330.6600036621094,
+                      "y": 0,
+                      "name": "Card 2: Security & Authentication",
+                      "width": 298.6700134277344,
+                      "fill": "#ffffffff",
+                      "cornerRadius": 8,
+                      "stroke": {
+                        "align": "inside",
+                        "thickness": 1
+                      },
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#0000000d",
+                        "offset": {
+                          "x": 0,
+                          "y": 1
+                        },
+                        "blur": 1.75
+                      },
+                      "layout": "vertical",
+                      "gap": 32,
+                      "padding": [
+                        32,
+                        32,
+                        43,
+                        32
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "WEksN",
+                          "name": "Container",
+                          "width": "fill_container",
+                          "stroke": {
+                            "align": "inside",
+                            "thickness": 1
+                          },
+                          "gap": 11.989999771118164,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "U5OCI",
+                              "name": "Background",
+                              "fill": "#ecfdf5ff",
+                              "cornerRadius": 4,
+                              "stroke": {
+                                "align": "inside",
+                                "thickness": 1
+                              },
+                              "layout": "vertical",
+                              "padding": 8,
+                              "children": [
+                                {
+                                  "type": "path",
+                                  "id": "LzwYl",
+                                  "name": "Icon",
+                                  "geometry": "M8 20c-2.31667-0.58333-4.22917-1.9125-5.7375-3.9875-1.50833-2.075-2.2625-4.37917-2.2625-6.9125l0-6.1 8-3 8 3 0 6.1c0 2.53333-0.75417 4.8375-2.2625 6.9125-1.50833 2.075-3.42083 3.40416-5.7375 3.9875l0 0m0-2.1c1.61667-0.5 2.96667-1.4875 4.05-2.9625 1.08333-1.475 1.71667-3.12083 1.9-4.9375l-5.95 0 0-7.875-6 2.25 0 4.725c0 0.18333 0 0.33333 0 0.45 0 0.11667 0.01667 0.26667 0.05 0.45l5.95 0 0 7.9 0 0",
+                                  "fill": "#006c49ff",
+                                  "width": 16,
+                                  "height": 20
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "URi06",
+                              "name": "Heading 3",
+                              "stroke": {
+                                "align": "inside",
+                                "thickness": 1
+                              },
+                              "layout": "vertical",
+                              "padding": [
+                                0,
+                                64.55999755859375,
+                                0,
+                                0
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "B63wI",
+                                  "name": "Text",
+                                  "fill": "#003527ff",
+                                  "textGrowth": "fixed-width-height",
+                                  "width": 118.0999984741211,
+                                  "height": 48,
+                                  "content": "Security &\nAuthentication",
+                                  "lineHeight": 1.5,
+                                  "textAlignVertical": "middle",
+                                  "fontFamily": "Manrope",
+                                  "fontSize": 16,
+                                  "fontWeight": "700"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "VWEgP",
+                          "name": "Container",
+                          "width": "fill_container",
+                          "stroke": {
+                            "align": "inside",
+                            "thickness": 1
+                          },
+                          "layout": "vertical",
+                          "gap": 32,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "ICw7L",
+                              "name": "Container",
+                              "width": "fill_container",
+                              "stroke": {
+                                "align": "inside",
+                                "thickness": 1
+                              },
+                              "gap": 12,
+                              "justifyContent": "space_between",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "7IdbL",
+                                  "name": "Container",
+                                  "width": "fit_content(157.97000122070312)",
+                                  "stroke": {
+                                    "align": "inside",
+                                    "thickness": 1
+                                  },
+                                  "layout": "vertical",
+                                  "gap": 2,
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "JpU1J",
+                                      "name": "Heading 4",
+                                      "width": "fill_container",
+                                      "stroke": {
+                                        "align": "inside",
+                                        "thickness": 1
+                                      },
+                                      "layout": "vertical",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "iftHO",
+                                          "name": "Text",
+                                          "fill": "#191c1eff",
+                                          "textGrowth": "fixed-width-height",
+                                          "width": 108.05999755859375,
+                                          "height": 20,
+                                          "content": "Password Reset",
+                                          "lineHeight": 1.4285714285714286,
+                                          "textAlignVertical": "middle",
+                                          "fontFamily": "Inter",
+                                          "fontSize": 14,
+                                          "fontWeight": "600"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "dlZQD",
+                                      "name": "Container",
+                                      "width": "fill_container",
+                                      "stroke": {
+                                        "align": "inside",
+                                        "thickness": 1
+                                      },
+                                      "layout": "vertical",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "kiI7a",
+                                          "name": "Text",
+                                          "fill": "#404944ff",
+                                          "textGrowth": "fixed-width-height",
+                                          "width": 157.97000122070312,
+                                          "height": 16,
+                                          "content": "Last changed 4 months ago",
+                                          "lineHeight": 1.3333333333333333,
+                                          "textAlignVertical": "middle",
+                                          "fontFamily": "Inter",
+                                          "fontSize": 12,
+                                          "fontWeight": "normal"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "bVZvM",
+                                  "name": "Button",
+                                  "fill": "#f3f4f6ff",
+                                  "cornerRadius": 4,
+                                  "stroke": {
+                                    "align": "inside",
+                                    "thickness": 1
+                                  },
+                                  "layout": "vertical",
+                                  "padding": [
+                                    8,
+                                    16
+                                  ],
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "Yv51y",
+                                      "name": "Text",
+                                      "fill": "#003527ff",
+                                      "textGrowth": "fixed-width-height",
+                                      "width": 32.70000076293945,
+                                      "height": 16,
+                                      "content": "Reset",
+                                      "lineHeight": 1.3333333333333333,
+                                      "textAlign": "center",
+                                      "textAlignVertical": "middle",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 12,
+                                      "fontWeight": "600"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "2LEnr",
+                              "name": "Container",
+                              "width": "fill_container",
+                              "stroke": {
+                                "align": "inside",
+                                "thickness": 1
+                              },
+                              "gap": 34.540000915527344,
+                              "justifyContent": "space_between",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "nrRYL",
+                                  "name": "Container",
+                                  "width": "fit_content(121.33000183105469)",
+                                  "stroke": {
+                                    "align": "inside",
+                                    "thickness": 1
+                                  },
+                                  "layout": "vertical",
+                                  "gap": 2,
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "7OMiC",
+                                      "name": "Heading 4",
+                                      "width": "fill_container",
+                                      "stroke": {
+                                        "align": "inside",
+                                        "thickness": 1
+                                      },
+                                      "layout": "vertical",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "OoWRX",
+                                          "name": "Text",
+                                          "fill": "#191c1eff",
+                                          "textGrowth": "fixed-width-height",
+                                          "width": 113.83000183105469,
+                                          "height": 20,
+                                          "content": "Two-Factor Auth",
+                                          "lineHeight": 1.4285714285714286,
+                                          "textAlignVertical": "middle",
+                                          "fontFamily": "Inter",
+                                          "fontSize": 14,
+                                          "fontWeight": "600"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "rapts",
+                                      "name": "Container",
+                                      "width": "fill_container",
+                                      "stroke": {
+                                        "align": "inside",
+                                        "thickness": 1
+                                      },
+                                      "layout": "vertical",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "evBL8",
+                                          "name": "Text",
+                                          "fill": "#404944ff",
+                                          "textGrowth": "fixed-width-height",
+                                          "width": 121.33000183105469,
+                                          "height": 16,
+                                          "content": "Enabled (SMS & App)",
+                                          "lineHeight": 1.3333333333333333,
+                                          "textAlignVertical": "middle",
+                                          "fontFamily": "Inter",
+                                          "fontSize": 12,
+                                          "fontWeight": "normal"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "NtSYc",
+                                  "name": "Button",
+                                  "fill": "#f3f4f6ff",
+                                  "cornerRadius": 4,
+                                  "stroke": {
+                                    "align": "inside",
+                                    "thickness": 1
+                                  },
+                                  "layout": "vertical",
+                                  "padding": [
+                                    8,
+                                    16
+                                  ],
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "9tUE0",
+                                      "name": "Text",
+                                      "fill": "#003527ff",
+                                      "textGrowth": "fixed-width-height",
+                                      "width": 46.79999923706055,
+                                      "height": 16,
+                                      "content": "Manage",
+                                      "lineHeight": 1.3333333333333333,
+                                      "textAlign": "center",
+                                      "textAlignVertical": "middle",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 12,
+                                      "fontWeight": "600"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "5jEPA",
+                              "name": "Background",
+                              "width": "fill_container",
+                              "fill": "#a6f2d1ff",
+                              "cornerRadius": 8,
+                              "stroke": {
+                                "align": "inside",
+                                "thickness": 1
+                              },
+                              "gap": 12,
+                              "padding": 16,
+                              "children": [
+                                {
+                                  "type": "path",
+                                  "id": "MqrKc",
+                                  "name": "Icon",
+                                  "geometry": "M1.66667 17.5c-0.45833 0-0.85069-0.1632-1.17709-0.48958-0.32639-0.32639-0.48958-0.71875-0.48958-1.17709l0-8.33333c0-0.45833 0.16319-0.85069 0.48958-1.17708 0.32639-0.32639 0.71875-0.48958 1.17709-0.48959l0.83333 0 0-1.66666c0-1.15278 0.40625-2.13542 1.21875-2.94792 0.8125-0.8125 1.79514-1.21875 2.94792-1.21875 1.15278 0 2.13542 0.40625 2.94791 1.21875 0.8125 0.8125 1.21875 1.79514 1.21875 2.94792l0 1.66666 0.83334 0c0.45833 0 0.85069 0.16319 1.17708 0.48959 0.32639 0.32639 0.48958 0.71875 0.48958 1.17708l0 1.08333c-0.25-0.08333-0.51042-0.14583-0.78125-0.1875-0.27083-0.04167-0.56597-0.0625-0.88541-0.0625-1.61111 0-2.98611 0.56945-4.125 1.70834-1.13889 1.13889-1.70833 2.51389-1.70834 4.125 0 0.625 0.09028 1.20833 0.27084 1.75 0.18056 0.54167 0.4375 1.06944 0.77083 1.58333l-5.20833 0 0 0m10 0.83333c-1.15278 0-2.13542-0.40625-2.94792-1.21875-0.8125-0.8125-1.21875-1.79514-1.21875-2.94791 0-1.15278 0.40625-2.13542 1.21875-2.94792 0.8125-0.8125 1.79514-1.21875 2.94792-1.21875 1.15278 0 2.13542 0.40625 2.94791 1.21875 0.8125 0.8125 1.21875 1.79514 1.21875 2.94792 0 1.15278-0.40625 2.13542-1.21875 2.94791-0.8125 0.8125-1.79514 1.21875-2.94791 1.21875l0 0m-7.5-12.5l5 0 0-1.66666c0-0.69444-0.24306-1.28472-0.72917-1.77084-0.48611-0.48611-1.07639-0.72917-1.77083-0.72916-0.69444 0-1.28472 0.24306-1.77084 0.72916-0.48611 0.48611-0.72917 1.07639-0.72916 1.77084l0 1.66666 0 0m7.5 8.33334c0.34722 0 0.64236-0.12153 0.88541-0.36459 0.24306-0.24306 0.36458-0.53819 0.36459-0.88541 0-0.34722-0.12153-0.64236-0.36459-0.88542-0.24306-0.24306-0.53819-0.36458-0.88541-0.36458-0.34722 0-0.64236 0.12153-0.88542 0.36458-0.24306 0.24306-0.36458 0.53819-0.36458 0.88542 0 0.34722 0.12153 0.64236 0.36458 0.88541 0.24306 0.24306 0.53819 0.36458 0.88542 0.36459l0 0m0 2.5c0.41667 0 0.80556-0.09722 1.16666-0.29167 0.36111-0.19445 0.65972-0.46528 0.89584-0.8125-0.31944-0.19444-0.65278-0.33681-1-0.42708-0.34722-0.09028-0.70139-0.13542-1.0625-0.13542-0.36111 0-0.71528 0.04514-1.0625 0.13542-0.34722 0.09028-0.68056 0.23264-1 0.42708 0.23611 0.34722 0.53472 0.61805 0.89583 0.8125 0.36111 0.19445 0.75 0.29167 1.16667 0.29167l0 0",
+                                  "fill": "#002116ff",
+                                  "width": 15.833333015441895,
+                                  "height": 18.33333396911621
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "mkzU7",
+                                  "name": "Container",
+                                  "width": "fit_content(170.6699981689453)",
+                                  "stroke": {
+                                    "align": "inside",
+                                    "thickness": 1
+                                  },
+                                  "layout": "vertical",
+                                  "gap": 2,
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "qV7BX",
+                                      "name": "Container",
+                                      "width": "fill_container",
+                                      "stroke": {
+                                        "align": "inside",
+                                        "thickness": 1
+                                      },
+                                      "layout": "vertical",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "KErWe",
+                                          "name": "Text",
+                                          "fill": "#002116ff",
+                                          "textGrowth": "fixed-width-height",
+                                          "width": 134.36000061035156,
+                                          "height": 16,
+                                          "content": "Account Security: High",
+                                          "lineHeight": 1.3333333333333333,
+                                          "textAlignVertical": "middle",
+                                          "fontFamily": "Inter",
+                                          "fontSize": 12,
+                                          "fontWeight": "600"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "4pgRN",
+                                      "name": "Container",
+                                      "opacity": 0.800000011920929,
+                                      "width": "fill_container",
+                                      "stroke": {
+                                        "align": "inside",
+                                        "thickness": 1
+                                      },
+                                      "layout": "vertical",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "PkbtU",
+                                          "name": "Text",
+                                          "fill": "#00513bff",
+                                          "textGrowth": "fixed-width-height",
+                                          "width": 153.05999755859375,
+                                          "height": 30,
+                                          "content": "Your account meets all\nrecommended safety standards.",
+                                          "lineHeight": 1.5,
+                                          "textAlignVertical": "middle",
+                                          "fontFamily": "Inter",
+                                          "fontSize": 10,
+                                          "fontWeight": "normal"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "c2w0B",
+                      "x": 661.3300170898438,
+                      "y": 0,
+                      "name": "Card 3: Organization Details",
+                      "width": 298.6600036621094,
+                      "fill": "#ffffffff",
+                      "cornerRadius": 8,
+                      "stroke": {
+                        "align": "inside",
+                        "thickness": 1
+                      },
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#0000000d",
+                        "offset": {
+                          "x": 0,
+                          "y": 1
+                        },
+                        "blur": 1.75
+                      },
+                      "layout": "vertical",
+                      "gap": 32,
+                      "padding": [
+                        32,
+                        32,
+                        59,
+                        32
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "qhTH8",
+                          "name": "Container",
+                          "width": "fill_container",
+                          "stroke": {
+                            "align": "inside",
+                            "thickness": 1
+                          },
+                          "gap": 11.989999771118164,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "AfsEp",
+                              "name": "Background",
+                              "fill": "#ecfdf5ff",
+                              "cornerRadius": 4,
+                              "stroke": {
+                                "align": "inside",
+                                "thickness": 1
+                              },
+                              "layout": "vertical",
+                              "padding": 8,
+                              "children": [
+                                {
+                                  "type": "path",
+                                  "id": "boYpS",
+                                  "name": "Icon",
+                                  "geometry": "M0 18l0-18 10 0 0 4 10 0 0 14-20 0 0 0m2-2l6 0 0-2-6 0 0 2 0 0m0-4l6 0 0-2-6 0 0 2 0 0m0-4l6 0 0-2-6 0 0 2 0 0m0-4l6 0 0-2-6 0 0 2 0 0m8 12l8 0 0-10-8 0 0 10 0 0m2-6l0-2 4 0 0 2-4 0 0 0m0 4l0-2 4 0 0 2-4 0 0 0",
+                                  "fill": "#006c49ff",
+                                  "width": 20,
+                                  "height": 18
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "jskkN",
+                              "name": "Heading 3",
+                              "stroke": {
+                                "align": "inside",
+                                "thickness": 1
+                              },
+                              "layout": "vertical",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "nkCqz",
+                                  "name": "Text",
+                                  "fill": "#003527ff",
+                                  "textGrowth": "fixed-width-height",
+                                  "width": 158.02999877929688,
+                                  "height": 24,
+                                  "content": "Organization Details",
+                                  "lineHeight": 1.5,
+                                  "textAlignVertical": "middle",
+                                  "fontFamily": "Manrope",
+                                  "fontSize": 16,
+                                  "fontWeight": "700"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Z8UNJ",
+                          "name": "Container",
+                          "width": "fill_container",
+                          "stroke": {
+                            "align": "inside",
+                            "thickness": 1
+                          },
+                          "layout": "vertical",
+                          "gap": 24,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "ylc9p",
+                              "name": "Container",
+                              "width": "fill_container",
+                              "stroke": {
+                                "align": "inside",
+                                "thickness": 1
+                              },
+                              "layout": "vertical",
+                              "gap": 4,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "vvrX2",
+                                  "name": "Label",
+                                  "width": "fill_container",
+                                  "stroke": {
+                                    "align": "inside",
+                                    "thickness": 1
+                                  },
+                                  "layout": "vertical",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "iTA8L",
+                                      "name": "Text",
+                                      "fill": "#404944ff",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "Department",
+                                      "lineHeight": 1.5,
+                                      "textAlignVertical": "middle",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 10,
+                                      "fontWeight": "600",
+                                      "letterSpacing": 1
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "Yn0sq",
+                                  "name": "Container",
+                                  "width": "fill_container",
+                                  "stroke": {
+                                    "align": "inside",
+                                    "thickness": 1
+                                  },
+                                  "gap": 8,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "rectangle",
+                                      "cornerRadius": 12,
+                                      "id": "HLpAX",
+                                      "name": "Background",
+                                      "fill": "#006c49ff",
+                                      "width": 8,
+                                      "height": 8,
+                                      "stroke": {
+                                        "align": "inside",
+                                        "thickness": 1
+                                      }
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "zYMUO",
+                                      "name": "Container",
+                                      "stroke": {
+                                        "align": "inside",
+                                        "thickness": 1
+                                      },
+                                      "layout": "vertical",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "J9mKD",
+                                          "name": "Text",
+                                          "fill": "#191c1eff",
+                                          "textGrowth": "fixed-width-height",
+                                          "width": 206.86000061035156,
+                                          "height": 24,
+                                          "content": "Risk & Compliance Division",
+                                          "lineHeight": 1.5,
+                                          "textAlignVertical": "middle",
+                                          "fontFamily": "Inter",
+                                          "fontSize": 16,
+                                          "fontWeight": "500"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "fmMfL",
+                              "name": "Container",
+                              "width": "fill_container",
+                              "stroke": {
+                                "align": "inside",
+                                "thickness": 1
+                              },
+                              "layout": "vertical",
+                              "gap": 4,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "sfOQX",
+                                  "name": "Label",
+                                  "width": "fill_container",
+                                  "stroke": {
+                                    "align": "inside",
+                                    "thickness": 1
+                                  },
+                                  "layout": "vertical",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "TiFay",
+                                      "name": "Text",
+                                      "fill": "#404944ff",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "Reporting Manager",
+                                      "lineHeight": 1.5,
+                                      "textAlignVertical": "middle",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 10,
+                                      "fontWeight": "600",
+                                      "letterSpacing": 1
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "HxOOV",
+                                  "name": "Container",
+                                  "width": "fill_container",
+                                  "stroke": {
+                                    "align": "inside",
+                                    "thickness": 1
+                                  },
+                                  "gap": 12,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "LWr6R",
+                                      "name": "Manager",
+                                      "clip": true,
+                                      "width": 32,
+                                      "height": 32,
+                                      "fill": {
+                                        "type": "image",
+                                        "enabled": true,
+                                        "url": "",
+                                        "mode": "stretch"
+                                      },
+                                      "cornerRadius": 12,
+                                      "stroke": {
+                                        "align": "inside",
+                                        "thickness": 1
+                                      },
+                                      "layout": "none"
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "OW7zD",
+                                      "name": "Container",
+                                      "width": "fit_content(151.19000244140625)",
+                                      "stroke": {
+                                        "align": "inside",
+                                        "thickness": 1
+                                      },
+                                      "layout": "vertical",
+                                      "children": [
+                                        {
+                                          "type": "frame",
+                                          "id": "C53NT",
+                                          "name": "Container",
+                                          "width": "fill_container",
+                                          "stroke": {
+                                            "align": "inside",
+                                            "thickness": 1
+                                          },
+                                          "layout": "vertical",
+                                          "children": [
+                                            {
+                                              "type": "text",
+                                              "id": "Bwzc0",
+                                              "name": "Text",
+                                              "fill": "#191c1eff",
+                                              "textGrowth": "fixed-width-height",
+                                              "width": 95.55999755859375,
+                                              "height": 20,
+                                              "content": "Sarah Jenkins",
+                                              "lineHeight": 1.4285714285714286,
+                                              "textAlignVertical": "middle",
+                                              "fontFamily": "Inter",
+                                              "fontSize": 14,
+                                              "fontWeight": "600"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "type": "frame",
+                                          "id": "fNo5r",
+                                          "name": "Container",
+                                          "width": "fill_container",
+                                          "stroke": {
+                                            "align": "inside",
+                                            "thickness": 1
+                                          },
+                                          "layout": "vertical",
+                                          "children": [
+                                            {
+                                              "type": "text",
+                                              "id": "8K1CS",
+                                              "name": "Text",
+                                              "fill": "#404944ff",
+                                              "textGrowth": "fixed-width-height",
+                                              "width": 151.19000244140625,
+                                              "height": 15,
+                                              "content": "Head of Compliance Operations",
+                                              "lineHeight": 1.5,
+                                              "textAlignVertical": "middle",
+                                              "fontFamily": "Inter",
+                                              "fontSize": 10,
+                                              "fontWeight": "normal"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "88buL",
+                              "name": "Container",
+                              "width": "fill_container",
+                              "stroke": {
+                                "align": "inside",
+                                "thickness": 1
+                              },
+                              "layout": "vertical",
+                              "gap": 4,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "uKtkw",
+                                  "name": "Label",
+                                  "width": "fill_container",
+                                  "stroke": {
+                                    "align": "inside",
+                                    "thickness": 1
+                                  },
+                                  "layout": "vertical",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "M1swF",
+                                      "name": "Text",
+                                      "fill": "#404944ff",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "Access Level",
+                                      "lineHeight": 1.5,
+                                      "textAlignVertical": "middle",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 10,
+                                      "fontWeight": "600",
+                                      "letterSpacing": 1
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "30tn9",
+                                  "name": "Container",
+                                  "width": "fill_container",
+                                  "stroke": {
+                                    "align": "inside",
+                                    "thickness": 1
+                                  },
+                                  "layout": "vertical",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "j4bQr",
+                                      "name": "Text",
+                                      "fill": "#191c1eff",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "Administrative Specialist (Tier\n4)",
+                                      "lineHeight": 1.5,
+                                      "textAlignVertical": "middle",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 16,
+                                      "fontWeight": "500"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Z4xtk",
+                  "x": 32,
+                  "y": 759,
+                  "name": "Bottom Asymmetric Section: Activity Insight",
+                  "width": 960,
+                  "height": 247.25,
+                  "stroke": {
+                    "align": "inside",
+                    "thickness": 1
+                  },
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "DpJP4",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Background",
+                      "clip": true,
+                      "width": 563.1900024414062,
+                      "fill": "#003527ff",
+                      "cornerRadius": 8,
+                      "stroke": {
+                        "align": "inside",
+                        "thickness": 1
+                      },
+                      "layout": "vertical",
+                      "padding": 32,
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 12,
+                          "id": "Sjj0j",
+                          "layoutPosition": "absolute",
+                          "x": 371.19000244140625,
+                          "y": 55.25,
+                          "name": "Decorative Element",
+                          "opacity": 0.20000000298023224,
+                          "fill": "#006c49ff",
+                          "width": 256,
+                          "height": 256,
+                          "stroke": {
+                            "align": "inside",
+                            "thickness": 1
+                          },
+                          "effect": {
+                            "type": "blur",
+                            "radius": 56
+                          }
+                        },
+                        {
+                          "type": "frame",
+                          "id": "XzFjG",
+                          "name": "Container",
+                          "width": "fill_container",
+                          "stroke": {
+                            "align": "inside",
+                            "thickness": 1
+                          },
+                          "layout": "vertical",
+                          "gap": 14.800000190734863,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "UrUNj",
+                              "name": "Heading 3",
+                              "width": "fill_container",
+                              "stroke": {
+                                "align": "inside",
+                                "thickness": 1
+                              },
+                              "layout": "vertical",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Olue6",
+                                  "name": "Text",
+                                  "fill": "#ffffffff",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Activity Insights",
+                                  "lineHeight": 1.4,
+                                  "textAlignVertical": "middle",
+                                  "fontFamily": "Manrope",
+                                  "fontSize": 20,
+                                  "fontWeight": "700"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "ynU5o",
+                              "name": "Container",
+                              "width": "fill_container",
+                              "stroke": {
+                                "align": "inside",
+                                "thickness": 1
+                              },
+                              "layout": "vertical",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "fwFvg",
+                                  "name": "Text",
+                                  "fill": "#80bea6ff",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Alex, your compliance review velocity has increased by 14% this month.\nYou have maintained a 99.8% accuracy rating across all AI-assisted\ndocument audits.",
+                                  "lineHeight": 1.625,
+                                  "textAlignVertical": "middle",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Nh1Vv",
+                              "name": "Container",
+                              "width": "fill_container",
+                              "height": "fit_content(56.20000076293945)",
+                              "stroke": {
+                                "align": "inside",
+                                "thickness": 1
+                              },
+                              "gap": 32,
+                              "padding": [
+                                9.199999809265137,
+                                0,
+                                0,
+                                0
+                              ],
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "9mLcS",
+                                  "name": "Container",
+                                  "width": "fit_content(118.33999633789062)",
+                                  "height": "fill_container",
+                                  "stroke": {
+                                    "align": "inside",
+                                    "thickness": 1
+                                  },
+                                  "layout": "vertical",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "vMI86",
+                                      "name": "Container",
+                                      "width": "fill_container",
+                                      "stroke": {
+                                        "align": "inside",
+                                        "thickness": 1
+                                      },
+                                      "layout": "vertical",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "vpa0l",
+                                          "name": "Text",
+                                          "fill": "#ffffffff",
+                                          "textGrowth": "fixed-width-height",
+                                          "width": 40.36000061035156,
+                                          "height": 32,
+                                          "content": "128",
+                                          "lineHeight": 1.3333333333333333,
+                                          "textAlignVertical": "middle",
+                                          "fontFamily": "Manrope",
+                                          "fontSize": 24,
+                                          "fontWeight": "800"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "4gIV0",
+                                      "name": "Container",
+                                      "opacity": 0.6000000238418579,
+                                      "width": "fill_container",
+                                      "stroke": {
+                                        "align": "inside",
+                                        "thickness": 1
+                                      },
+                                      "layout": "vertical",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "j2kI3",
+                                          "name": "Text",
+                                          "fill": "#ffffffff",
+                                          "textGrowth": "fixed-width-height",
+                                          "width": 118.33999633789062,
+                                          "height": 15,
+                                          "content": "Audits Completed",
+                                          "lineHeight": 1.5,
+                                          "textAlignVertical": "middle",
+                                          "fontFamily": "Inter",
+                                          "fontSize": 10,
+                                          "fontWeight": "600",
+                                          "letterSpacing": 1
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "6Edsb",
+                                  "name": "Container",
+                                  "width": "fit_content(93.47000122070312)",
+                                  "height": "fill_container",
+                                  "stroke": {
+                                    "align": "inside",
+                                    "thickness": 1
+                                  },
+                                  "layout": "vertical",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "rLf7a",
+                                      "name": "Container",
+                                      "width": "fill_container",
+                                      "stroke": {
+                                        "align": "inside",
+                                        "thickness": 1
+                                      },
+                                      "layout": "vertical",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "NIHjH",
+                                          "name": "Text",
+                                          "fill": "#ffffffff",
+                                          "textGrowth": "fixed-width-height",
+                                          "width": 58.91999816894531,
+                                          "height": 32,
+                                          "content": "2.4m",
+                                          "lineHeight": 1.3333333333333333,
+                                          "textAlignVertical": "middle",
+                                          "fontFamily": "Manrope",
+                                          "fontSize": 24,
+                                          "fontWeight": "800"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "DXFWN",
+                                      "name": "Container",
+                                      "opacity": 0.6000000238418579,
+                                      "width": "fill_container",
+                                      "stroke": {
+                                        "align": "inside",
+                                        "thickness": 1
+                                      },
+                                      "layout": "vertical",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "0JA7C",
+                                          "name": "Text",
+                                          "fill": "#ffffffff",
+                                          "textGrowth": "fixed-width-height",
+                                          "width": 93.47000122070312,
+                                          "height": 15,
+                                          "content": "Lines Scanned",
+                                          "lineHeight": 1.5,
+                                          "textAlignVertical": "middle",
+                                          "fontFamily": "Inter",
+                                          "fontSize": 10,
+                                          "fontWeight": "600",
+                                          "letterSpacing": 1
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "h6CWv",
+                      "x": 595.1900024414062,
+                      "y": 0,
+                      "name": "Background",
+                      "width": 364.79998779296875,
+                      "fill": "#e1e2e4ff",
+                      "cornerRadius": 8,
+                      "stroke": {
+                        "align": "inside",
+                        "thickness": 1
+                      },
+                      "layout": "vertical",
+                      "gap": 16,
+                      "padding": [
+                        32,
+                        32,
+                        35.25,
+                        32
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "EDqRf",
+                          "name": "Heading 3",
+                          "width": "fill_container",
+                          "stroke": {
+                            "align": "inside",
+                            "thickness": 1
+                          },
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "UevnR",
+                              "name": "Text",
+                              "fill": "#003527ff",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "System Preferences",
+                              "lineHeight": 1.5,
+                              "textAlignVertical": "middle",
+                              "fontFamily": "Manrope",
+                              "fontSize": 16,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "cI0Py",
+                          "name": "Container",
+                          "width": "fill_container",
+                          "stroke": {
+                            "align": "inside",
+                            "thickness": 1
+                          },
+                          "layout": "vertical",
+                          "gap": 16,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "YeWBm",
+                              "name": "Container",
+                              "width": "fill_container",
+                              "stroke": {
+                                "align": "inside",
+                                "thickness": 1
+                              },
+                              "gap": 187.42999267578125,
+                              "padding": [
+                                8,
+                                0.009999999776482582,
+                                8,
+                                0
+                              ],
+                              "justifyContent": "space_between",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "kic5U",
+                                  "name": "Container",
+                                  "stroke": {
+                                    "align": "inside",
+                                    "thickness": 1
+                                  },
+                                  "layout": "vertical",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "sNUez",
+                                      "name": "Text",
+                                      "fill": "#191c1eff",
+                                      "textGrowth": "fixed-width-height",
+                                      "width": 73.36000061035156,
+                                      "height": 20,
+                                      "content": "Dark Mode",
+                                      "lineHeight": 1.4285714285714286,
+                                      "textAlignVertical": "middle",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 14,
+                                      "fontWeight": "500"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "6QJe9",
+                                  "name": "Background",
+                                  "width": 40,
+                                  "height": 20,
+                                  "fill": "#bfc9c3ff",
+                                  "cornerRadius": 12,
+                                  "stroke": {
+                                    "align": "inside",
+                                    "thickness": 1
+                                  },
+                                  "layout": "none",
+                                  "children": [
+                                    {
+                                      "type": "rectangle",
+                                      "cornerRadius": 12,
+                                      "id": "ld0Dl",
+                                      "x": 2,
+                                      "y": 2,
+                                      "name": "Background",
+                                      "fill": "#ffffffff",
+                                      "width": 16,
+                                      "height": 16,
+                                      "stroke": {
+                                        "align": "inside",
+                                        "thickness": 1
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "5V9gP",
+                              "name": "Container",
+                              "width": "fill_container",
+                              "stroke": {
+                                "align": "inside",
+                                "thickness": 1
+                              },
+                              "gap": 136.07000732421875,
+                              "padding": [
+                                8,
+                                0.009999999776482582,
+                                8,
+                                0
+                              ],
+                              "justifyContent": "space_between",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "DhunJ",
+                                  "name": "Container",
+                                  "stroke": {
+                                    "align": "inside",
+                                    "thickness": 1
+                                  },
+                                  "layout": "vertical",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "tbWmL",
+                                      "name": "Text",
+                                      "fill": "#191c1eff",
+                                      "textGrowth": "fixed-width-height",
+                                      "width": 124.72000122070312,
+                                      "height": 20,
+                                      "content": "Email Notifications",
+                                      "lineHeight": 1.4285714285714286,
+                                      "textAlignVertical": "middle",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 14,
+                                      "fontWeight": "500"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "bDQgh",
+                                  "name": "Background",
+                                  "width": 40,
+                                  "height": 20,
+                                  "fill": "#006c49ff",
+                                  "cornerRadius": 12,
+                                  "stroke": {
+                                    "align": "inside",
+                                    "thickness": 1
+                                  },
+                                  "layout": "none",
+                                  "children": [
+                                    {
+                                      "type": "rectangle",
+                                      "cornerRadius": 12,
+                                      "id": "T8GZf",
+                                      "x": 22,
+                                      "y": 2,
+                                      "name": "Background",
+                                      "fill": "#ffffffff",
+                                      "width": 16,
+                                      "height": 16,
+                                      "stroke": {
+                                        "align": "inside",
+                                        "thickness": 1
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "EaGWZ",
+                              "name": "Container",
+                              "width": "fill_container",
+                              "stroke": {
+                                "align": "inside",
+                                "thickness": 1
+                              },
+                              "gap": 160.02000427246094,
+                              "padding": [
+                                8,
+                                0.009999999776482582,
+                                8,
+                                0
+                              ],
+                              "justifyContent": "space_between",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "pUdmt",
+                                  "name": "Container",
+                                  "stroke": {
+                                    "align": "inside",
+                                    "thickness": 1
+                                  },
+                                  "layout": "vertical",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "3IDB1",
+                                      "name": "Text",
+                                      "fill": "#191c1eff",
+                                      "textGrowth": "fixed-width-height",
+                                      "width": 100.7699966430664,
+                                      "height": 20,
+                                      "content": "AI Suggestions",
+                                      "lineHeight": 1.4285714285714286,
+                                      "textAlignVertical": "middle",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 14,
+                                      "fontWeight": "500"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "Iqnkz",
+                                  "name": "Background",
+                                  "width": 40,
+                                  "height": 20,
+                                  "fill": "#006c49ff",
+                                  "cornerRadius": 12,
+                                  "stroke": {
+                                    "align": "inside",
+                                    "thickness": 1
+                                  },
+                                  "layout": "none",
+                                  "children": [
+                                    {
+                                      "type": "rectangle",
+                                      "cornerRadius": 12,
+                                      "id": "Hc0JC",
+                                      "x": 22,
+                                      "y": 2,
+                                      "name": "Background",
+                                      "fill": "#ffffffff",
+                                      "width": 16,
+                                      "height": 16,
+                                      "stroke": {
+                                        "align": "inside",
+                                        "thickness": 1
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "gTK1I",
+          "layoutPosition": "absolute",
+          "x": 0,
+          "y": 0,
+          "name": "Aside - Sidebar Navigation",
+          "width": 256,
+          "height": 1116,
+          "fill": "#f3f4f6ff",
+          "stroke": {
+            "align": "inside",
+            "thickness": 1
+          },
+          "layout": "vertical",
+          "padding": [
+            24,
+            16
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "h6s0d",
+              "name": "Margin",
+              "width": "fill_container",
+              "stroke": {
+                "align": "inside",
+                "thickness": 1
+              },
+              "layout": "vertical",
+              "padding": [
+                0,
+                0,
+                32,
+                0
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "YoVpo",
+                  "name": "Container",
+                  "width": "fill_container",
+                  "stroke": {
+                    "align": "inside",
+                    "thickness": 1
+                  },
+                  "layout": "vertical",
+                  "padding": [
+                    0,
+                    8
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "G0qKk",
+                      "name": "Heading 1",
+                      "width": "fill_container",
+                      "stroke": {
+                        "align": "inside",
+                        "thickness": 1
+                      },
+                      "layout": "vertical",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "kryt3",
+                          "name": "Text",
+                          "fill": "#064e3bff",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Emerald Insights",
+                          "lineHeight": 1.4,
+                          "textAlignVertical": "middle",
+                          "fontFamily": "Manrope",
+                          "fontSize": 20,
+                          "fontWeight": "700",
+                          "letterSpacing": -0.5
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "OMSlz",
+                      "name": "Container",
+                      "opacity": 0.699999988079071,
+                      "width": "fill_container",
+                      "stroke": {
+                        "align": "inside",
+                        "thickness": 1
+                      },
+                      "layout": "vertical",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "pqsaU",
+                          "name": "Text",
+                          "fill": "#047857ff",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Compliance Intelligence",
+                          "lineHeight": 1.3333333333333333,
+                          "textAlignVertical": "middle",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "FM9NH",
+              "name": "Nav:margin",
+              "width": "fill_container",
+              "height": "fill_container",
+              "stroke": {
+                "align": "inside",
+                "thickness": 1
+              },
+              "layout": "vertical",
+              "padding": [
+                8,
+                0,
+                0,
+                0
+              ],
+              "justifyContent": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "SvHzw",
+                  "name": "Nav",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "stroke": {
+                    "align": "inside",
+                    "thickness": 1
+                  },
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "buZAM",
+                      "name": "Link",
+                      "opacity": 0.800000011920929,
+                      "width": "fill_container",
+                      "cornerRadius": 4,
+                      "stroke": {
+                        "align": "inside",
+                        "thickness": 1
+                      },
+                      "gap": 12,
+                      "padding": [
+                        8,
+                        12
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "0J2uH",
+                          "name": "Container",
+                          "stroke": {
+                            "align": "inside",
+                            "thickness": 1
+                          },
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "path",
+                              "id": "KXBPd",
+                              "name": "Icon",
+                              "geometry": "M10 6l0-6 8 0 0 6-8 0 0 0m-10 4l0-10 8 0 0 10-8 0 0 0m10 8l0-10 8 0 0 10-8 0 0 0m-10 0l0-6 8 0 0 6-8 0 0 0m2-10l4 0 0-6-4 0 0 6 0 0m10 8l4 0 0-6-4 0 0 6 0 0m0-12l4 0 0-2-4 0 0 2 0 0m-10 12l4 0 0-2-4 0 0 2 0 0m4-8l0 0 0 0 0 0 0 0 0 0m6-4l0 0 0 0 0 0 0 0 0 0m0 6l0 0 0 0 0 0 0 0 0 0m-6 4l0 0 0 0 0 0 0 0 0 0",
+                              "fill": "#047857ff",
+                              "width": 18,
+                              "height": 18
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "z0lgY",
+                          "name": "Container",
+                          "stroke": {
+                            "align": "inside",
+                            "thickness": 1
+                          },
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "992Lm",
+                              "name": "Text",
+                              "fill": "#047857ff",
+                              "textGrowth": "fixed-width-height",
+                              "width": 73.0199966430664,
+                              "height": 20,
+                              "content": "Dashboard",
+                              "lineHeight": 1.4285714285714286,
+                              "textAlignVertical": "middle",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "LmYfG",
+                      "name": "Link",
+                      "opacity": 0.800000011920929,
+                      "width": "fill_container",
+                      "cornerRadius": 4,
+                      "stroke": {
+                        "align": "inside",
+                        "thickness": 1
+                      },
+                      "gap": 12,
+                      "padding": [
+                        8,
+                        12
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "fXSbh",
+                          "name": "Container",
+                          "stroke": {
+                            "align": "inside",
+                            "thickness": 1
+                          },
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "path",
+                              "id": "q9hgE",
+                              "name": "Icon",
+                              "geometry": "M8 12l4 0 0-2-4 0 0 2 0 0m0-3l8 0 0-2-8 0 0 2 0 0m0-3l8 0 0-2-8 0 0 2 0 0m-2 10c-0.55 0-1.02083-0.19583-1.4125-0.5875-0.39167-0.39167-0.5875-0.8625-0.5875-1.4125l0-12c0-0.55 0.19583-1.02083 0.5875-1.4125 0.39167-0.39167 0.8625-0.5875 1.4125-0.5875l12 0c0.55 0 1.02083 0.19583 1.4125 0.5875 0.39167 0.39167 0.5875 0.8625 0.5875 1.4125l0 12c0 0.55-0.19583 1.02083-0.5875 1.4125-0.39167 0.39167-0.8625 0.5875-1.4125 0.5875l-12 0 0 0m0-2l12 0 0 0 0 0 0-12 0 0 0 0-12 0 0 0 0 0 0 12 0 0 0 0 0 0m-4 6c-0.55 0-1.02083-0.19583-1.4125-0.5875-0.39167-0.39167-0.5875-0.8625-0.5875-1.4125l0-14 2 0 0 14 0 0 0 0 14 0 0 2-14 0 0 0m4-18l0 0 0 0 0 0 0 12 0 0 0 0 0 0 0 0 0 0 0-12 0 0 0 0 0 0",
+                              "fill": "#047857ff",
+                              "width": 20,
+                              "height": 20
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "OPtcO",
+                          "name": "Container",
+                          "stroke": {
+                            "align": "inside",
+                            "thickness": 1
+                          },
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "al3PG",
+                              "name": "Text",
+                              "fill": "#047857ff",
+                              "textGrowth": "fixed-width-height",
+                              "width": 91.08999633789062,
+                              "height": 20,
+                              "content": "Policy Library",
+                              "lineHeight": 1.4285714285714286,
+                              "textAlignVertical": "middle",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Ci1uV",
+                      "name": "Link",
+                      "opacity": 0.800000011920929,
+                      "width": "fill_container",
+                      "cornerRadius": 4,
+                      "stroke": {
+                        "align": "inside",
+                        "thickness": 1
+                      },
+                      "gap": 12,
+                      "padding": [
+                        8,
+                        12
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "d7XXC",
+                          "name": "Container",
+                          "stroke": {
+                            "align": "inside",
+                            "thickness": 1
+                          },
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "path",
+                              "id": "sBsJg",
+                              "name": "Icon",
+                              "geometry": "M3 13c-0.83333 0-1.54167-0.29167-2.125-0.875-0.58333-0.58333-0.875-1.29167-0.875-2.125 0-0.83333 0.29167-1.54167 0.875-2.125 0.58333-0.58333 1.29167-0.875 2.125-0.875l0-2c0-0.55 0.19583-1.02083 0.5875-1.4125 0.39167-0.39167 0.8625-0.5875 1.4125-0.5875l3 0c0-0.83333 0.29167-1.54167 0.875-2.125 0.58333-0.58333 1.29167-0.875 2.125-0.875 0.83333 0 1.54167 0.29167 2.125 0.875 0.58333 0.58333 0.875 1.29167 0.875 2.125l3 0c0.55 0 1.02083 0.19583 1.4125 0.5875 0.39167 0.39167 0.5875 0.8625 0.5875 1.4125l0 2c0.83333 0 1.54167 0.29167 2.125 0.875 0.58333 0.58333 0.875 1.29167 0.875 2.125 0 0.83333-0.29167 1.54167-0.875 2.125-0.58333 0.58333-1.29167 0.875-2.125 0.875l0 4c0 0.55-0.19583 1.02083-0.5875 1.4125-0.39167 0.39167-0.8625 0.5875-1.4125 0.5875l-12 0c-0.55 0-1.02083-0.19583-1.4125-0.5875-0.39167-0.39167-0.5875-0.8625-0.5875-1.4125l0-4 0 0m5-2c0.41667 0 0.77083-0.14583 1.0625-0.4375 0.29167-0.29167 0.4375-0.64583 0.4375-1.0625 0-0.41667-0.14583-0.77083-0.4375-1.0625-0.29167-0.29167-0.64583-0.4375-1.0625-0.4375-0.41667 0-0.77083 0.14583-1.0625 0.4375-0.29167 0.29167-0.4375 0.64583-0.4375 1.0625 0 0.41667 0.14583 0.77083 0.4375 1.0625 0.29167 0.29167 0.64583 0.4375 1.0625 0.4375l0 0m6 0c0.41667 0 0.77083-0.14583 1.0625-0.4375 0.29167-0.29167 0.4375-0.64583 0.4375-1.0625 0-0.41667-0.14583-0.77083-0.4375-1.0625-0.29167-0.29167-0.64583-0.4375-1.0625-0.4375-0.41667 0-0.77083 0.14583-1.0625 0.4375-0.29167 0.29167-0.4375 0.64583-0.4375 1.0625 0 0.41667 0.14583 0.77083 0.4375 1.0625 0.29167 0.29167 0.64583 0.4375 1.0625 0.4375l0 0m-7 4l8 0 0-2-8 0 0 2 0 0m-2 2l12 0 0 0 0 0 0-12 0 0 0 0-12 0 0 0 0 0 0 12 0 0 0 0 0 0m6-6l0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0",
+                              "fill": "#047857ff",
+                              "width": 22,
+                              "height": 19
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "EO2iq",
+                          "name": "Container",
+                          "stroke": {
+                            "align": "inside",
+                            "thickness": 1
+                          },
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "LWEhw",
+                              "name": "Text",
+                              "fill": "#047857ff",
+                              "textGrowth": "fixed-width-height",
+                              "width": 79.47000122070312,
+                              "height": 20,
+                              "content": "AI Assistant",
+                              "lineHeight": 1.4285714285714286,
+                              "textAlignVertical": "middle",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "wk5xj",
+                      "name": "Link",
+                      "opacity": 0.800000011920929,
+                      "width": "fill_container",
+                      "cornerRadius": 4,
+                      "stroke": {
+                        "align": "inside",
+                        "thickness": 1
+                      },
+                      "gap": 12,
+                      "padding": [
+                        8,
+                        12
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "UxQlH",
+                          "name": "Container",
+                          "stroke": {
+                            "align": "inside",
+                            "thickness": 1
+                          },
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "path",
+                              "id": "cWuYD",
+                              "name": "Icon",
+                              "geometry": "M4 16l8 0 0-2-8 0 0 2 0 0m0-4l8 0 0-2-8 0 0 2 0 0m-2 8c-0.55 0-1.02083-0.19583-1.4125-0.5875-0.39167-0.39167-0.5875-0.8625-0.5875-1.4125l0-16c0-0.55 0.19583-1.02083 0.5875-1.4125 0.39167-0.39167 0.8625-0.5875 1.4125-0.5875l8 0 6 6 0 12c0 0.55-0.19583 1.02083-0.5875 1.4125-0.39167 0.39167-0.8625 0.5875-1.4125 0.5875l-12 0 0 0m7-13l0-5-7 0 0 0 0 0 0 16 0 0 0 0 12 0 0 0 0 0 0-11-5 0 0 0m-7-5l0 0 0 5 0 0 0-5 0 5 0 0 0 11 0 0 0 0 0 0 0 0 0 0 0-16 0 0 0 0 0 0",
+                              "fill": "#047857ff",
+                              "width": 16,
+                              "height": 20
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "OG9wh",
+                          "name": "Container",
+                          "stroke": {
+                            "align": "inside",
+                            "thickness": 1
+                          },
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "8bB76",
+                              "name": "Text",
+                              "fill": "#047857ff",
+                              "textGrowth": "fixed-width-height",
+                              "width": 119.11000061035156,
+                              "height": 20,
+                              "content": "Document Viewer",
+                              "lineHeight": 1.4285714285714286,
+                              "textAlignVertical": "middle",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "hZC9a",
+                      "name": "Link",
+                      "opacity": 0.800000011920929,
+                      "width": "fill_container",
+                      "cornerRadius": 4,
+                      "stroke": {
+                        "align": "inside",
+                        "thickness": 1
+                      },
+                      "gap": 12,
+                      "padding": [
+                        8,
+                        12
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "oZFOA",
+                          "name": "Container",
+                          "stroke": {
+                            "align": "inside",
+                            "thickness": 1
+                          },
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "path",
+                              "id": "sOTwF",
+                              "name": "Icon",
+                              "geometry": "M9 18c-2.3 0-4.30417-0.7625-6.0125-2.2875-1.70833-1.525-2.6875-3.42917-2.9375-5.7125l2.05 0c0.23333 1.73333 1.00417 3.16667 2.3125 4.3 1.30833 1.13333 2.8375 1.7 4.5875 1.7 1.95 0 3.60417-0.67917 4.9625-2.0375 1.35833-1.35833 2.0375-3.0125 2.0375-4.9625 0-1.95-0.67917-3.60417-2.0375-4.9625-1.35833-1.35833-3.0125-2.0375-4.9625-2.0375-1.15 0-2.225 0.26667-3.225 0.8-1 0.53333-1.84167 1.26667-2.525 2.2l2.75 0 0 2-6 0 0-6 2 0 0 2.35c0.85-1.06667 1.8875-1.89167 3.1125-2.475 1.225-0.58333 2.52083-0.875 3.8875-0.875 1.25 0 2.42083 0.2375 3.5125 0.7125 1.09167 0.475 2.04167 1.11667 2.85 1.925 0.80833 0.80833 1.45 1.75833 1.925 2.85 0.475 1.09167 0.7125 2.2625 0.7125 3.5125 0 1.25-0.2375 2.42083-0.7125 3.5125-0.475 1.09167-1.11667 2.04167-1.925 2.85-0.80833 0.80833-1.75833 1.45-2.85 1.925-1.09167 0.475-2.2625 0.7125-3.5125 0.7125l0 0m2.8-4.8l-3.8-3.8 0-5.4 2 0 0 4.6 3.2 3.2-1.4 1.4 0 0",
+                              "fill": "#047857ff",
+                              "width": 18,
+                              "height": 18
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "89cgS",
+                          "name": "Container",
+                          "stroke": {
+                            "align": "inside",
+                            "thickness": 1
+                          },
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "UWITX",
+                              "name": "Text",
+                              "fill": "#047857ff",
+                              "textGrowth": "fixed-width-height",
+                              "width": 48.27000045776367,
+                              "height": 20,
+                              "content": "History",
+                              "lineHeight": 1.4285714285714286,
+                              "textAlignVertical": "middle",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "64aQW",
+              "name": "Margin",
+              "width": "fill_container",
+              "stroke": {
+                "align": "inside",
+                "thickness": 1
+              },
+              "layout": "vertical",
+              "padding": [
+                8,
+                0,
+                0,
+                0
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "ZpgjR",
+                  "name": "Container",
+                  "width": "fill_container",
+                  "height": 168,
+                  "stroke": {
+                    "align": "inside",
+                    "thickness": 1
+                  },
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "qiQnN",
+                      "x": 0,
+                      "y": 16,
+                      "name": "Button",
+                      "width": 224,
+                      "fill": "#003527ff",
+                      "cornerRadius": 8,
+                      "stroke": {
+                        "align": "inside",
+                        "thickness": 1
+                      },
+                      "gap": 7.989999771118164,
+                      "padding": [
+                        10,
+                        16
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "pBVar",
+                          "name": "Container",
+                          "stroke": {
+                            "align": "inside",
+                            "thickness": 1
+                          },
+                          "layout": "vertical",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "path",
+                              "id": "UueU9",
+                              "name": "Icon",
+                              "geometry": "M3.5 4.66667l-3.5 0 0-1.16667 3.5 0 0-3.5 1.16667 0 0 3.5 3.5 0 0 1.16667-3.5 0 0 3.5-1.16667 0 0-3.5 0 0",
+                              "fill": "#ffffffff",
+                              "width": 8.166666984558105,
+                              "height": 8.166666984558105
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "27a5I",
+                          "name": "Text",
+                          "fill": "#ffffffff",
+                          "textGrowth": "fixed-width-height",
+                          "width": 104.94999694824219,
+                          "height": 24,
+                          "content": "New Analysis",
+                          "lineHeight": 1.5,
+                          "textAlign": "center",
+                          "textAlignVertical": "middle",
+                          "fontFamily": "Inter",
+                          "fontSize": 16,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "a1Eou",
+                      "x": 0,
+                      "y": 84,
+                      "name": "Link",
+                      "width": 224,
+                      "fill": "#d1fae5ff",
+                      "cornerRadius": 4,
+                      "stroke": {
+                        "align": "inside",
+                        "thickness": 1
+                      },
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#0000000d",
+                        "offset": {
+                          "x": 0,
+                          "y": 1
+                        },
+                        "blur": 1.75
+                      },
+                      "gap": 12,
+                      "padding": [
+                        8,
+                        12
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "lpgnx",
+                          "name": "Container",
+                          "stroke": {
+                            "align": "inside",
+                            "thickness": 1
+                          },
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "path",
+                              "id": "C5hpy",
+                              "name": "Icon",
+                              "geometry": "M7.3 20l-0.4-3.2c-0.21667-0.08333-0.42083-0.18333-0.6125-0.3-0.19167-0.11667-0.37917-0.24167-0.5625-0.375l-2.975 1.25-2.75-4.75 2.575-1.95c-0.01667-0.11667-0.025-0.22917-0.025-0.3375 0-0.10833 0-0.22083 0-0.3375 0-0.11667 0-0.22917 0-0.3375 0-0.10833 0.00833-0.22083 0.025-0.3375l-2.575-1.95 2.75-4.75 2.975 1.25c0.18333-0.13333 0.375-0.25833 0.575-0.375 0.2-0.11667 0.4-0.21667 0.6-0.3l0.4-3.2 5.5 0 0.4 3.2c0.21667 0.08333 0.42083 0.18333 0.6125 0.3 0.19167 0.11667 0.37917 0.24167 0.5625 0.375l2.975-1.25 2.75 4.75-2.575 1.95c0.01667 0.11667 0.025 0.22917 0.025 0.3375 0 0.10833 0 0.22083 0 0.3375 0 0.11667 0 0.22917 0 0.3375 0 0.10833-0.01667 0.22083-0.05 0.3375l2.575 1.95-2.75 4.75-2.95-1.25c-0.18333 0.13333-0.375 0.25833-0.575 0.375-0.2 0.11667-0.4 0.21666-0.6 0.3l-0.4 3.2-5.5 0 0 0m1.75-2l1.975 0 0.35-2.65c0.51667-0.13333 0.99583-0.32917 1.4375-0.5875 0.44167-0.25833 0.84583-0.57083 1.2125-0.9375l2.475 1.025 0.975-1.7-2.15-1.625c0.08333-0.23333 0.14167-0.47917 0.175-0.7375 0.03333-0.25833 0.05-0.52083 0.05-0.7875 0-0.26667-0.01667-0.52917-0.05-0.7875-0.03333-0.25833-0.09167-0.50417-0.175-0.7375l2.15-1.625-0.975-1.7-2.475 1.05c-0.36667-0.38333-0.77083-0.70417-1.2125-0.9625-0.44167-0.25833-0.92083-0.45417-1.4375-0.5875l-0.325-2.65-1.975 0-0.35 2.65c-0.51667 0.13333-0.99583 0.32917-1.4375 0.5875-0.44167 0.25833-0.84583 0.57083-1.2125 0.9375l-2.475-1.025-0.975 1.7 2.15 1.6c-0.08333 0.25-0.14167 0.5-0.175 0.75-0.03333 0.25-0.05 0.51667-0.05 0.8 0 0.26667 0.01667 0.525 0.05 0.775 0.03333 0.25 0.09167 0.5 0.175 0.75l-2.15 1.625 0.975 1.7 2.475-1.05c0.36667 0.38333 0.77083 0.70417 1.2125 0.9625 0.44167 0.25833 0.92083 0.45417 1.4375 0.5875l0.325 2.65 0 0m1.05-4.5c0.96667 0 1.79167-0.34167 2.475-1.025 0.68333-0.68333 1.025-1.50833 1.025-2.475 0-0.96667-0.34167-1.79167-1.025-2.475-0.68333-0.68333-1.50833-1.025-2.475-1.025-0.98333 0-1.8125 0.34167-2.4875 1.025-0.675 0.68333-1.0125 1.50833-1.0125 2.475 0 0.96667 0.3375 1.79167 1.0125 2.475 0.675 0.68333 1.50417 1.025 2.4875 1.025l0 0m-0.05-3.5l0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0",
+                              "fill": "#064e3bff",
+                              "width": 20.100000381469727,
+                              "height": 20
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "O7G9G",
+                          "name": "Container",
+                          "stroke": {
+                            "align": "inside",
+                            "thickness": 1
+                          },
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "VbrsM",
+                              "name": "Text",
+                              "fill": "#064e3bff",
+                              "textGrowth": "fixed-width-height",
+                              "width": 54.91999816894531,
+                              "height": 20,
+                              "content": "Settings",
+                              "lineHeight": 1.4285714285714286,
+                              "textAlignVertical": "middle",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ueWgY",
+                      "x": 0,
+                      "y": 128,
+                      "name": "Link",
+                      "opacity": 0.800000011920929,
+                      "width": 224,
+                      "cornerRadius": 4,
+                      "stroke": {
+                        "align": "inside",
+                        "thickness": 1
+                      },
+                      "gap": 12,
+                      "padding": [
+                        8,
+                        12
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "EDKMf",
+                          "name": "Container",
+                          "stroke": {
+                            "align": "inside",
+                            "thickness": 1
+                          },
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "path",
+                              "id": "BA0r3",
+                              "name": "Icon",
+                              "geometry": "M9.95 16c0.35 0 0.64583-0.12083 0.8875-0.3625 0.24167-0.24167 0.3625-0.5375 0.3625-0.8875 0-0.35-0.12083-0.64583-0.3625-0.8875-0.24167-0.24167-0.5375-0.3625-0.8875-0.3625-0.35 0-0.64583 0.12083-0.8875 0.3625-0.24167 0.24167-0.3625 0.5375-0.3625 0.8875 0 0.35 0.12083 0.64583 0.3625 0.8875 0.24167 0.24167 0.5375 0.3625 0.8875 0.3625l0 0m-0.9-3.85l1.85 0c0-0.55 0.0625-0.98333 0.1875-1.3 0.125-0.31667 0.47917-0.75 1.0625-1.3 0.43333-0.43333 0.775-0.84583 1.025-1.2375 0.25-0.39167 0.375-0.8625 0.375-1.4125 0-0.93333-0.34167-1.65-1.025-2.15-0.68333-0.5-1.49167-0.75-2.425-0.75-0.95 0-1.72083 0.25-2.3125 0.75-0.59167 0.5-1.00417 1.1-1.2375 1.8l1.65 0.65c0.08333-0.3 0.27083-0.625 0.5625-0.975 0.29167-0.35 0.7375-0.525 1.3375-0.525 0.53333 0 0.93333 0.14583 1.2 0.4375 0.26667 0.29167 0.4 0.6125 0.4 0.9625 0 0.33333-0.1 0.64583-0.3 0.9375-0.2 0.29167-0.45 0.5625-0.75 0.8125-0.73333 0.65-1.18333 1.14167-1.35 1.475-0.16667 0.33333-0.25 0.94167-0.25 1.825l0 0m0.95 7.85c-1.38333 0-2.68333-0.2625-3.9-0.7875-1.21667-0.525-2.275-1.2375-3.175-2.1375-0.9-0.9-1.6125-1.95833-2.1375-3.175-0.525-1.21667-0.7875-2.51667-0.7875-3.9 0-1.38333 0.2625-2.68333 0.7875-3.9 0.525-1.21667 1.2375-2.275 2.1375-3.175 0.9-0.9 1.95833-1.6125 3.175-2.1375 1.21667-0.525 2.51667-0.7875 3.9-0.7875 1.38333 0 2.68333 0.2625 3.9 0.7875 1.21667 0.525 2.275 1.2375 3.175 2.1375 0.9 0.9 1.6125 1.95833 2.1375 3.175 0.525 1.21667 0.7875 2.51667 0.7875 3.9 0 1.38333-0.2625 2.68333-0.7875 3.9-0.525 1.21667-1.2375 2.275-2.1375 3.175-0.9 0.9-1.95833 1.6125-3.175 2.1375-1.21667 0.525-2.51667 0.7875-3.9 0.7875l0 0m0-2c2.23333 0 4.125-0.775 5.675-2.325 1.55-1.55 2.325-3.44167 2.325-5.675 0-2.23333-0.775-4.125-2.325-5.675-1.55-1.55-3.44167-2.325-5.675-2.325-2.23333 0-4.125 0.775-5.675 2.325-1.55 1.55-2.325 3.44167-2.325 5.675 0 2.23333 0.775 4.125 2.325 5.675 1.55 1.55 3.44167 2.325 5.675 2.325l0 0m0-8l0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0",
+                              "fill": "#047857ff",
+                              "width": 20,
+                              "height": 20
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "VXTtW",
+                          "name": "Container",
+                          "stroke": {
+                            "align": "inside",
+                            "thickness": 1
+                          },
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "EljN2",
+                              "name": "Text",
+                              "fill": "#047857ff",
+                              "textGrowth": "fixed-width-height",
+                              "width": 53.65999984741211,
+                              "height": 20,
+                              "content": "Support",
+                              "lineHeight": 1.4285714285714286,
+                              "textAlignVertical": "middle",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

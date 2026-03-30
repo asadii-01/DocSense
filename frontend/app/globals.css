@@ -1,0 +1,228 @@
+@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap");
+@import "tailwindcss";
+
+/* ============================================================
+   DocSense Design System — "The Digital Arboretum"
+   Deep forest green primary, organic surface hierarchy, Manrope/Inter
+   ============================================================ */
+
+:root {
+  /* Primary Palette */
+  --primary: #003527;
+  --primary-container: #064e3b;
+  --primary-fixed: #b0f0d6;
+  --primary-fixed-dim: #95d3ba;
+  --container: #dafbea;
+  --on-primary: #ffffff;
+  --on-primary-container: #dafbea;
+  --on-primary-fixed: #002117;
+  --on-primary-fixed-variant: #0b513d;
+
+  /* Secondary */
+  --secondary: #006c49;
+  --secondary-container: #6cf8bb;
+  --secondary-fixed: #6ffbbe;
+  --secondary-fixed-dim: #4edea3;
+  --on-secondary: #ffffff;
+  --on-secondary-container: #00714d;
+  --on-secondary-fixed: #002113;
+  --on-secondary-fixed-variant: #005236;
+
+  /* Tertiary (accent) */
+  --tertiary: #003525;
+  --tertiary-container: #004e39;
+  --tertiary-fixed: #a6f2d1;
+  --tertiary-fixed-dim: #8bd6b6;
+  --on-tertiary: #ffffff;
+  --on-tertiary-container: #75c0a1;
+  --on-tertiary-fixed: #002116;
+  --on-tertiary-fixed-variant: #00513b;
+
+  /* Surface Hierarchy — "Tonal Sculpting" */
+  --surface: #f8f9fb;
+  --surface-dim: #d9dadc;
+  --surface-bright: #f8f9fb;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f3f4f6;
+  --surface-container: #edeef0;
+  --surface-container-high: #e7e8ea;
+  --surface-container-highest: #e1e2e4;
+  --surface-variant: #e1e2e4;
+
+  /* On-Surface */
+  --on-surface: #191c1e;
+  --on-surface-variant: #404944;
+  --inverse-surface: #2e3132;
+  --inverse-on-surface: #f0f1f3;
+  --inverse-primary: #95d3ba;
+
+  /* Outline */
+  --outline: #707974;
+  --outline-variant: #bfc9c3;
+
+  /* Semantic */
+  --error: #ba1a1a;
+  --error-container: #ffdad6;
+  --on-error: #ffffff;
+  --on-error-container: #93000a;
+
+  /* Custom success */
+  --success: #2e7d32;
+  --success-container: #e8f5e9;
+
+  /* Background */
+  --background: var(--surface);
+  --foreground: var(--on-surface);
+
+  /* Shadows */
+  --shadow-ambient: rgba(0, 33, 23, 0.06);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-container: var(--primary-container);
+  --color-primary-fixed: var(--primary-fixed);
+  --color-primary-fixed-dim: var(--primary-fixed-dim);
+  --color-on-primary: var(--on-primary);
+  --color-secondary: var(--secondary);
+  --color-secondary-container: var(--secondary-container);
+  --color-surface: var(--surface);
+  --color-surface-container-lowest: var(--surface-container-lowest);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+  --color-surface-dim: var(--surface-dim);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+  --color-error: var(--error);
+  --color-error-container: var(--error-container);
+  --color-success: var(--success);
+  --color-success-container: var(--success-container);
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-manrope);
+}
+
+/* ============================================================
+   Base Styles
+   ============================================================ */
+
+body {
+  background: var(--surface);
+  color: var(--on-surface);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  font-weight: 700;
+  color: var(--on-surface);
+  letter-spacing: -0.01em;
+}
+
+/* ============================================================
+   Scrollbar
+   ============================================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--outline-variant);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--outline);
+}
+
+/* ============================================================
+   Animations
+   ============================================================ */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-slide-left {
+  animation: slideInLeft 0.3s ease-out forwards;
+}
+
+.animate-slide-right {
+  animation: slideInRight 0.3s ease-out forwards;
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2s ease-in-out infinite;
+}
+
+/* ============================================================
+   Ambient Shadow (Long-Soft)
+   ============================================================ */
+
+.shadow-ambient {
+  box-shadow: 0 8px 32px var(--shadow-ambient);
+}
+
+.shadow-ambient-lg {
+  box-shadow: 0 12px 48px var(--shadow-ambient);
+}
+
+/* ============================================================
+   Glass Effect
+   ============================================================ */
+
+.glass {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ============================================================
+   Gradient Utilities
+   ============================================================ */
+
+.gradient-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-container) 100%);
+}
+
+.gradient-primary-horizontal {
+  background: linear-gradient(90deg, var(--primary) 0%, var(--primary-container) 100%);
+}
