@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import { Send, Paperclip } from "lucide-react";
+import { useUploadModal } from "@/app/contexts/UploadModalContext";
 
 interface ChatInputProps {
   onSend: (message: string) => void;
@@ -12,13 +13,13 @@ interface ChatInputProps {
 
 export default function ChatInput({
   onSend,
-  onFileUpload,
   disabled,
   placeholder = "Ask about company policies...",
 }: ChatInputProps) {
   const [value, setValue] = useState("");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const { openModal } = useUploadModal();
 
   // Auto-resize textarea
   useEffect(() => {
@@ -45,36 +46,17 @@ export default function ChatInput({
     }
   };
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file && onFileUpload) {
-      onFileUpload(file);
-    }
-    e.target.value = "";
-  };
-
   return (
     <div className="border-t border-outline-variant/15 bg-surface-container-lowest p-4">
       <div className="flex items-end gap-3 max-w-4xl mx-auto">
-        {/* File Upload */}
-        {onFileUpload && (
-          <>
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept=".pdf"
-              className="hidden"
-              onChange={handleFileChange}
-            />
-            <button
-              onClick={() => fileInputRef.current?.click()}
-              className="p-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-200 shrink-0"
-              title="Upload PDF"
-            >
-              <Paperclip className="w-5 h-5" />
-            </button>
-          </>
-        )}
+        {/* File Upload Modal */}
+        <button
+          onClick={() => openModal()}
+          className="p-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-200 shrink-0"
+          title="Upload PDF"
+        >
+          <Paperclip className="w-5 h-5" />
+        </button>
 
         {/* Input */}
         <div className="flex-1 relative">

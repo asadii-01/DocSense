@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Search, Upload, Filter, Grid3X3, List } from "lucide-react";
 import PolicyCard from "../components/PolicyCard";
 import * as api from "@/lib/apiClient";
+import { useUploadModal } from "@/app/contexts/UploadModalContext";
 import type { DocumentSummary } from "@/lib/types";
 
 const STATIC_CATEGORIES = ["All", "Privacy", "Security", "HR", "Compliance", "Legal"];
@@ -24,6 +25,7 @@ export default function PolicyLibraryPage() {
   const [documents, setDocuments] = useState<DocumentSummary[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const { openModal } = useUploadModal();
 
   useEffect(() => {
     const loadDocuments = async () => {
@@ -125,7 +127,10 @@ export default function PolicyLibraryPage() {
         </div>
 
         {/* Upload */}
-        <button className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg gradient-primary text-on-primary text-sm font-medium shadow-ambient hover:shadow-ambient-lg transition-all duration-200">
+        <button 
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg gradient-primary text-on-primary text-sm font-medium shadow-ambient hover:shadow-ambient-lg transition-all duration-200"
+          onClick={() => openModal()}
+        >
           <Upload className="w-4 h-4" />
           Upload PDF
         </button>

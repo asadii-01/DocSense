@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Manrope, Inter } from "next/font/google";
 import "./globals.css";
 import Sidebar from "./components/Sidebar";
+import { UploadModalProvider } from "./contexts/UploadModalContext";
+import UploadModal from "./components/UploadModal";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -27,14 +29,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${manrope.variable} ${inter.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex bg-surface">
-        <Sidebar />
-        <main className="flex-1 min-h-screen overflow-y-auto">{children}</main>
-      </body>
-    </html>
+     <html
+       lang="en"
+       className={`${manrope.variable} ${inter.variable} h-full antialiased`}
+     >
+       <body className="min-h-full flex bg-surface">
+         <UploadModalProvider>
+           <Sidebar />
+           <main className="flex-1 min-h-screen overflow-y-auto">{children}</main>
+           <UploadModal />
+         </UploadModalProvider>
+       </body>
+     </html>
   );
 }

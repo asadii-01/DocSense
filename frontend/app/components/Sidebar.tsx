@@ -29,7 +29,7 @@ export default function Sidebar() {
 
   function handleLogout() {
     logout();
-    router.replace("/login");
+    router.replace("/");
     router.refresh();
   }
 
@@ -94,9 +94,12 @@ export default function Sidebar() {
       <div className="px-4 pb-4">
         {/* New Analysis Button Area */}
         <div className="pb-4">
-            <button className="w-full flex items-center justify-center gap-2 bg-[#004532] hover:bg-[#065f46] text-white px-4 py-3 rounded-xl text-sm font-bold transition-all shadow-md shadow-[#004532]/20">
-                <Plus className="w-4 h-4" />
-                New Analysis
+            <button
+              onClick={() => router.push("/assistant")}
+              className="w-full flex items-center justify-center gap-2 bg-[#004532] hover:bg-[#065f46] text-white px-4 py-3 rounded-xl text-sm font-bold transition-all shadow-md shadow-[#004532]/20"
+            >
+              <Plus className="w-4 h-4" />
+              New Analysis
             </button>
         </div>
 

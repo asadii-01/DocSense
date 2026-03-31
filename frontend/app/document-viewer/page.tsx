@@ -79,30 +79,6 @@ export default function DocumentViewerPage() {
               </p>
             </div>
           </div>
-
-          <div className="flex items-center gap-2">
-            <div className="flex items-center gap-1 bg-surface-container-low rounded-lg px-2 py-1">
-              <button
-                onClick={() => setZoom(Math.max(50, zoom - 10))}
-                className="p-1 text-on-surface-variant hover:text-on-surface transition-colors"
-              >
-                <ZoomOut className="w-3.5 h-3.5" />
-              </button>
-              <span className="text-xs text-on-surface-variant font-medium min-w-[3rem] text-center">
-                {zoom}%
-              </span>
-              <button
-                onClick={() => setZoom(Math.min(200, zoom + 10))}
-                className="p-1 text-on-surface-variant hover:text-on-surface transition-colors"
-              >
-                <ZoomIn className="w-3.5 h-3.5" />
-              </button>
-            </div>
-
-            <button className="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors">
-              <Download className="w-4 h-4" />
-            </button>
-          </div>
         </div>
 
         {/* Document Content */}
@@ -136,29 +112,6 @@ export default function DocumentViewerPage() {
               </>
             )}
           </div>
-        </div>
-
-        {/* Page Navigation */}
-        <div className="flex items-center justify-center gap-3 px-6 py-3 border-t border-outline-variant/15 bg-surface-container-lowest">
-          <button
-            onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
-            disabled={currentPage === 1}
-            className="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors disabled:opacity-30"
-          >
-            <ChevronLeft className="w-4 h-4" />
-          </button>
-          <span className="text-xs text-on-surface-variant font-medium">
-            Page {currentPage} of {totalPages}
-          </span>
-          <button
-            onClick={() =>
-              setCurrentPage(Math.min(totalPages, currentPage + 1))
-            }
-            disabled={currentPage === totalPages}
-            className="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors disabled:opacity-30"
-          >
-            <ChevronRight className="w-4 h-4" />
-          </button>
         </div>
       </div>
 

@@ -5,8 +5,6 @@ import { FileText, TrendingUp, AlertTriangle, BookOpen } from "lucide-react";
 interface SourcePanelProps {
   activeDocument?: {
     name: string;
-    pages: number;
-    size: string;
   };
   relatedIntelligence?: string[];
   confidenceScore?: number;
@@ -35,14 +33,9 @@ export default function SourcePanel({
                 <div className="w-10 h-10 rounded-lg gradient-primary flex items-center justify-center shrink-0">
                   <FileText className="w-5 h-5 text-on-primary" />
                 </div>
-                <div className="min-w-0">
-                  <p className="text-sm font-semibold text-on-surface truncate">
-                    {activeDocument.name}
-                  </p>
-                  <p className="text-xs text-on-surface-variant mt-0.5">
-                    {activeDocument.pages} Pages • {activeDocument.size}
-                  </p>
-                </div>
+                <p className="min-w-0 text-sm font-semibold text-on-surface truncate self-center">
+                  {activeDocument.name}
+                </p>
               </div>
             </div>
           </div>
