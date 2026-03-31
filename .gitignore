@@ -10,7 +10,6 @@ dist/
 build/
 venv/
 .env
-.env.*
 *.log
 
 # FastAPI / Uvicorn
@@ -18,6 +17,7 @@ venv/
 
 # Chroma / local DB
 chroma_db/
+*.db
 
 # Node / Next.js
 node_modules/
