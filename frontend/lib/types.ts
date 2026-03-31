@@ -54,9 +54,9 @@ export interface SignupRequest {
   email: string;
   password: string;
   full_name: string;
-  company?: string;
-  role?: string;
+  user_company?: string;
   company_department?: string;
+  role?: string;
   location?: string;
 }
 
@@ -70,8 +70,9 @@ export interface UserResponse {
   username: string;
   email: string;
   full_name: string;
-  role?: string;
+  user_company?: string;
   company_department?: string;
+  role?: string;
   location?: string;
   selected_company?: string;
   preferences?: UserPreferences;
@@ -80,10 +81,10 @@ export interface UserResponse {
 export interface UserUpdateRequest {
   full_name?: string;
   email?: string;
-  role?: string;
+  user_company?: string;
   company_department?: string;
+  role?: string;
   location?: string;
-  selected_company?: string;
 }
 
 export interface UserPreferences {

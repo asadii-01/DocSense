@@ -101,8 +101,9 @@ def register_user(user_req: UserCreate, db: Session = Depends(get_db)):
         email=user_req.email,
         hashed_password=hash_pwd,
         full_name=user_req.full_name,
-        role=user_req.role,
+        user_company=user_req.user_company,
         company_department=user_req.company_department,
+        role=user_req.role,
         location=user_req.location,
     )
     db.add(new_user)

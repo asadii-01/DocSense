@@ -1,5 +1,6 @@
+'use client';
+
 import Link from "next/link";
-import Image from "next/image";
 import { FaCirclePlay } from "react-icons/fa6";
 import {
   MdForum,
@@ -12,8 +13,10 @@ import {
   MdMail,
   MdPublic,
 } from "react-icons/md";
+import { useRouter } from "next/navigation";
 
 export default function LandingPage() {
+  const router = useRouter();
   return (
     <div className="bg-surface font-body text-on-surface min-h-screen">
       {/* Header Navigation */}
@@ -25,7 +28,10 @@ export default function LandingPage() {
             </span>
           </div>
           <div className="flex items-center gap-4">
-            <button className="bg-primary text-on-primary text-sm font-semibold px-6 py-2.5 rounded-lg shadow-sm hover:opacity-90 transition-all">
+            <button
+              onClick={() => router.push("/login")}
+              className="bg-primary text-on-primary text-sm font-semibold px-6 py-2.5 rounded-lg shadow-sm hover:opacity-90 transition-all"
+            >
               Sign In
             </button>
           </div>

@@ -110,7 +110,7 @@ export default function SignupPage() {
         username: form.username.trim(),
         email: form.email.trim(),
         password: form.password,
-        company: form.company.trim() || undefined,
+        user_company: form.company.trim() || undefined,
         company_department: form.department.trim() || undefined,
         role: form.role.trim() || undefined,
         location: form.location.trim() || undefined,

@@ -10,7 +10,6 @@ import {
   Activity,
   Bell,
   Eye,
-  Briefcase,
   MapPin,
 } from "lucide-react";
 import * as api from "@/lib/apiClient";
@@ -29,9 +28,9 @@ export default function SettingsPage() {
     fullName: "",
     email: "",
     role: "",
+    company: "",
     department: "",
     location: "",
-    company: "",
   });
 
   const [toggles, setToggles] = useState(DEFAULT_TOGGLES);
@@ -48,9 +47,9 @@ export default function SettingsPage() {
           fullName: user.full_name || "",
           email: user.email || "",
           role: user.role || "",
+          company: user.user_company || "",
           department: user.company_department || "",
           location: user.location || "",
-          company: user.selected_company || "",
         });
         setToggles({ ...DEFAULT_TOGGLES, ...(user.preferences || {}) });
         setStatusMessage(null);
@@ -79,10 +78,10 @@ export default function SettingsPage() {
       const updated = await api.updateCurrentUser({
         full_name: profileData.fullName,
         email: profileData.email,
-        role: profileData.role,
+        user_company: profileData.company,
         company_department: profileData.department,
+        role: profileData.role,
         location: profileData.location,
-        selected_company: profileData.company || undefined,
       });
 
       setProfileData((prev) => ({
@@ -90,9 +89,9 @@ export default function SettingsPage() {
         fullName: updated.full_name || prev.fullName,
         email: updated.email || prev.email,
         role: updated.role || "",
+        company: updated.user_company || "",
         department: updated.company_department || "",
         location: updated.location || "",
-        company: updated.selected_company || "",
       }));
 
       setStatusMessage("Profile saved successfully.");
@@ -325,7 +324,7 @@ export default function SettingsPage() {
           <div className="flex flex-col gap-6 flex-1">
             <div className="flex flex-col gap-1.5">
               <label className="text-xs font-semibold text-slate-500 uppercase tracking-widest">
-                Company / Entity
+                Company
               </label>
               <div className="flex items-center gap-3 w-full rounded-lg border border-slate-200 bg-slate-50/50 px-4 py-2.5">
                 <Building className="w-4 h-4 text-slate-400" />
@@ -343,7 +342,7 @@ export default function SettingsPage() {
                 Department
               </label>
               <div className="flex items-center gap-3 w-full rounded-lg border border-slate-200 bg-slate-50/50 px-4 py-2.5">
-                <Briefcase className="w-4 h-4 text-slate-400" />
+                <Building className="w-4 h-4 text-slate-400" />
                 <input
                   type="text"
                   name="department"

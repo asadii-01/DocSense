@@ -81,8 +81,9 @@ class UserCreate(BaseModel):
     email: str
     password: str
     full_name: str
-    role: Optional[str] = None
+    user_company: Optional[str] = None
     company_department: Optional[str] = None
+    role: Optional[str] = None
     location: Optional[str] = None
 
 
@@ -93,8 +94,9 @@ class UserResponse(BaseModel):
     username: str
     email: str
     full_name: str
-    role: Optional[str] = None
+    user_company: Optional[str] = None
     company_department: Optional[str] = None
+    role: Optional[str] = None
     location: Optional[str] = None
     selected_company: Optional[str] = None
     preferences: Optional[dict[str, bool]] = None
@@ -113,10 +115,10 @@ class UserUpdateRequest(BaseModel):
 
     full_name: Optional[str] = None
     email: Optional[str] = None
-    role: Optional[str] = None
+    user_company: Optional[str] = None
     company_department: Optional[str] = None
+    role: Optional[str] = None
     location: Optional[str] = None
-    selected_company: Optional[str] = None
 
 
 class PreferencesUpdateRequest(BaseModel):

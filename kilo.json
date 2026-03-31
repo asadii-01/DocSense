@@ -1,9 +1,0 @@
-{
-  "mcp": {
-    "open-pencil": {
-      "type": "local",
-      "command": ["npx", "-y", "@open-pencil/mcp"],
-      "enabled": true
-    }
-  }
-}

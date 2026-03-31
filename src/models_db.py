@@ -14,6 +14,7 @@ class User(Base):
     hashed_password = Column(String, nullable=False)
     full_name = Column(String, nullable=False)
     role = Column(String, nullable=True)
+    user_company = Column(String, nullable=True)
     company_department = Column(String, nullable=True)
     location = Column(String, nullable=True)
     preferences = Column(JSON, nullable=True)
