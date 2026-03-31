@@ -25,7 +25,7 @@ export default function TopNav() {
           <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full outline outline-2 outline-surface-container-lowest"></span>
         </button>
         <div className="w-9 h-9 rounded-full bg-surface-container-highest border border-outline-variant/30 overflow-hidden ml-2 cursor-pointer">
-          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzRfRq9LvwO9ZWs6UIbdAxgRc6W451zy2KMnyr8c98HgSkiIbM9GG9ZNjW1XXx6DCEGADXmRFKbhTwkdQ2gX5k2B81VlyraMwZDRlbtHGBsDD-Uop8ZCuArbtvCpzWrfT8PiptPyBha5v9hAUxgrj18x4JX-oAiElNn_okuvuOY3-jB6s6wb4EObHpXGWwNV74qYsc7Z0GiiflI4ooGt8Hm0a7cuzXt932F8eeqLkEOKi2BVfasrXaRqx8D0xyZPXYazkpsb56WtY" alt="User Profile" className="w-full h-full object-cover" />
+          <img src="/user.webp" alt="User Profile" className="w-full h-full object-cover" />
         </div>
       </div>
     </header>

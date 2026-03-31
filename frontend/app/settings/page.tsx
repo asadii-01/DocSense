@@ -158,7 +158,7 @@ export default function SettingsPage() {
               <div className="w-24 h-24 rounded-2xl bg-white p-1 shadow-md shrink-0 mb-[-12px] relative z-20">
                 <div className="w-full h-full rounded-xl overflow-hidden relative bg-slate-200">
                   <Image
-                    src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?q=80&w=256&auto=format&fit=crop"
+                    src="/user.webp"
                     alt="Avatar"
                     fill
                     sizes="96px"

@@ -69,7 +69,7 @@ export default function LoginPage() {
             <form className="space-y-6" onSubmit={handleSubmit}>
               <div className="space-y-2">
                 <label className="text-xs font-semibold tracking-[0.05em] text-[#404944]" htmlFor="auth-username">
-                  Email Address
+                  Username
                 </label>
                 <div className="relative">
                   <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#707974]" />
