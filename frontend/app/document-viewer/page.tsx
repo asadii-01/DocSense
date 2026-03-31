@@ -4,14 +4,9 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   FileText,
-  ChevronLeft,
-  ChevronRight,
-  BookOpen,
-  ZoomIn,
-  ZoomOut,
   Download,
 } from "lucide-react";
-import type { DocumentDetailResponse } from "@/lib/types";
+import type { DocumentDetailResponse, DocumentSummary } from "@/lib/types";
 import * as api from "@/lib/apiClient";
 
 function formatDate(value?: string): string {
@@ -23,30 +18,41 @@ function formatDate(value?: string): string {
 export default function DocumentViewerPage() {
   const searchParams = useSearchParams();
   const documentId = searchParams.get("id");
-  const [currentPage, setCurrentPage] = useState(1);
-  const [zoom, setZoom] = useState(100);
+  const [documents, setDocuments] = useState<DocumentSummary[]>([]);
+  const [selectedDocumentId, setSelectedDocumentId] = useState<string | null>(null);
   const [documentData, setDocumentData] = useState<DocumentDetailResponse | null>(null);
+  const [pdfUrl, setPdfUrl] = useState<string | null>(null);
+  const [iframeRetryUsed, setIframeRetryUsed] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  const refreshPdfUrl = async (targetDocumentId: string) => {
+    const link = await api.getDocumentPdfLink(targetDocumentId);
+    setPdfUrl(link.pdf_url);
+  };
+
   useEffect(() => {
-    const loadDocument = async () => {
+    const initializeDocuments = async () => {
       try {
         setIsLoading(true);
+        const list = await api.getDocuments();
+        setDocuments(list.documents);
 
-        let resolvedId = documentId;
-        if (!resolvedId) {
-          const list = await api.getDocuments();
-          resolvedId = list.documents[0]?.id;
+        if (list.documents.length === 0) {
+          setSelectedDocumentId(null);
+          setDocumentData(null);
+          setPdfUrl(null);
+          setError("No documents available");
+          return;
         }
 
-        if (!resolvedId) {
-          throw new Error("No documents available");
+        if (documentId && list.documents.some((doc) => doc.id === documentId)) {
+          setSelectedDocumentId(documentId);
+        } else {
+          setSelectedDocumentId(null);
+          setDocumentData(null);
+          setPdfUrl(null);
         }
-
-        const detail = await api.getDocumentById(resolvedId);
-        setDocumentData(detail);
-        setCurrentPage(1);
         setError(null);
       } catch (err) {
         setError(err instanceof Error ? err.message : "Failed to load document");
@@ -55,10 +61,51 @@ export default function DocumentViewerPage() {
       }
     };
 
-    loadDocument();
+    void initializeDocuments();
   }, [documentId]);
 
-  const totalPages = documentData?.pages ?? 1;
+  useEffect(() => {
+    const loadSelectedDocument = async () => {
+      if (!selectedDocumentId) {
+        return;
+      }
+
+      try {
+        setIsLoading(true);
+        const detail = await api.getDocumentById(selectedDocumentId);
+        setDocumentData(detail);
+        setIframeRetryUsed(false);
+
+        if (detail.pdf_url) {
+          setPdfUrl(detail.pdf_url);
+        } else {
+          await refreshPdfUrl(selectedDocumentId);
+        }
+
+        setError(null);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Failed to load document");
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    void loadSelectedDocument();
+  }, [selectedDocumentId]);
+
+  const handleIframeError = () => {
+    if (!documentData?.id) {
+      return;
+    }
+
+    if (!iframeRetryUsed) {
+      setIframeRetryUsed(true);
+      void refreshPdfUrl(documentData.id);
+      return;
+    }
+
+    setError("Could not load PDF preview. Please reload the page.");
+  };
 
   return (
     <div className="flex h-screen">
@@ -72,24 +119,56 @@ export default function DocumentViewerPage() {
             </div>
             <div>
               <h2 className="text-sm font-semibold text-on-surface">
-                {documentData?.source_file || "Loading document..."}
+                {documentData?.source_file || "No document selected"}
               </h2>
               <p className="text-[0.65rem] text-on-surface-variant">
-                {totalPages} Pages • {documentData?.size || "Unknown"} • {documentData?.company || "Unknown"}
+                {documentData?.pages ?? 1} Pages • {documentData?.size || "Unknown"} • {documentData?.company || "Unknown"}
               </p>
             </div>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <select
+              value={selectedDocumentId ?? ""}
+              onChange={(event) => {
+                const nextId = event.target.value || null;
+                setSelectedDocumentId(nextId);
+                setError(null);
+              }}
+              className="min-w-60 px-3 py-2 text-xs rounded-lg bg-surface-container-low border border-outline-variant/25 text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary/20"
+            >
+              <option value="">Select a document</option>
+              {documents.map((doc) => (
+                <option key={doc.id} value={doc.id}>
+                  {doc.title} ({doc.company})
+                </option>
+              ))}
+            </select>
+            <button
+              type="button"
+              onClick={() => {
+                if (pdfUrl) {
+                  window.open(pdfUrl, "_blank", "noopener,noreferrer");
+                }
+              }}
+              className="inline-flex items-center gap-2 text-xs px-3 py-2 rounded-lg border border-outline-variant/20 text-on-surface-variant hover:bg-surface-container-high transition-colors"
+              disabled={!pdfUrl}
+            >
+              <Download className="w-3.5 h-3.5" />
+              Open PDF
+            </button>
           </div>
         </div>
 
         {/* Document Content */}
         <div className="flex-1 overflow-y-auto bg-surface-container-low p-6 lg:p-8">
-          <div
-            className="max-w-3xl mx-auto bg-surface-container-lowest rounded-xl shadow-ambient p-8 lg:p-10"
-            style={{ fontSize: `${zoom}%` }}
-          >
+          <div className="max-w-5xl mx-auto bg-surface-container-lowest rounded-xl shadow-ambient p-4 lg:p-6 min-h-[70vh]">
             {isLoading && <p className="text-sm text-on-surface-variant">Loading document...</p>}
             {error && <p className="text-sm text-error">Could not load document: {error}</p>}
-            {!isLoading && !error && documentData && (
+            {!isLoading && !error && !selectedDocumentId && (
+              <p className="text-sm text-on-surface-variant">Select a document to begin preview.</p>
+            )}
+            {!isLoading && !error && documentData && pdfUrl && (
               <>
                 <h1 className="font-heading text-2xl font-bold text-primary mb-2">
                   {documentData.title}
@@ -98,17 +177,12 @@ export default function DocumentViewerPage() {
                   Last updated: {formatDate(documentData.last_modified)}
                 </p>
 
-                {documentData.sections.map((section) => (
-                  <div key={section.id} className="mb-8" id={`section-${section.id}`}>
-                    <h2 className="font-heading text-lg font-bold text-on-surface mb-3">
-                      {section.title}
-                    </h2>
-                    <div className="text-sm text-on-surface-variant leading-relaxed whitespace-pre-line">
-                      {section.content}
-                    </div>
-                    <p className="text-[0.6rem] text-outline mt-2">Page {section.page}</p>
-                  </div>
-                ))}
+                <iframe
+                  src={pdfUrl}
+                  title={documentData.title}
+                  className="w-full h-[75vh] rounded-lg border border-outline-variant/20"
+                  onError={handleIframeError}
+                />
               </>
             )}
           </div>
@@ -116,27 +190,16 @@ export default function DocumentViewerPage() {
       </div>
 
       <aside className="w-80 border-l border-outline-variant/15 bg-surface-container-lowest overflow-y-auto shrink-0 hidden xl:block">
-        {/* Document Sections */}
+        {/* Document Metadata */}
         <div className="p-5 space-y-6">
           <h3 className="text-[0.6875rem] font-semibold uppercase tracking-[0.05em] text-on-surface-variant mb-3">
-            Document Sections
+            Document Info
           </h3>
-          <div className="space-y-1">
-            {(documentData?.sections || []).map((section) => (
-              <button
-                key={section.id}
-                onClick={() => {
-                  const target = document.getElementById(`section-${section.id}`);
-                  target?.scrollIntoView({ behavior: "smooth", block: "start" });
-                }}
-                className="w-full text-left flex items-center gap-2 px-3 py-2 rounded-lg text-xs hover:bg-surface-container-high transition-colors"
-              >
-                <BookOpen className="w-3.5 h-3.5 text-on-surface-variant shrink-0" />
-                <span className="text-on-surface-variant truncate">
-                  {section.title}
-                </span>
-              </button>
-            ))}
+          <div className="space-y-2 text-xs text-on-surface-variant">
+            <p><span className="text-on-surface font-medium">Company:</span> {documentData?.company || "Unknown"}</p>
+            <p><span className="text-on-surface font-medium">Pages:</span> {documentData?.pages ?? 1}</p>
+            <p><span className="text-on-surface font-medium">Size:</span> {documentData?.size || "Unknown"}</p>
+            <p><span className="text-on-surface font-medium">Source:</span> {documentData?.source_file || "Unknown"}</p>
           </div>
         </div>
       </aside>

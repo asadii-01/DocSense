@@ -136,7 +136,14 @@ export interface DocumentDetailResponse {
   pages: number;
   size?: string;
   last_modified?: string;
+  pdf_url?: string;
+  pdf_url_expires_at?: string;
   sections: DocumentSection[];
+}
+
+export interface DocumentPdfLinkResponse {
+  pdf_url: string;
+  expires_at: string;
 }
 
 export interface ChatMessage {

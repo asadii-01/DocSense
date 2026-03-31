@@ -5,11 +5,14 @@ Exposes the RAG pipeline as a REST API for the Next.js frontend.
 
 from pathlib import Path
 import base64
-from datetime import datetime
+import os
+from datetime import datetime, timedelta
 from typing import Optional
 
-from fastapi import FastAPI, UploadFile, File, Depends, HTTPException
+from fastapi import FastAPI, UploadFile, File, Depends, HTTPException, Request, Query
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from jose import JWTError, jwt
 from sqlalchemy.orm import Session
 
 from src.config import settings
@@ -29,9 +32,12 @@ from api.models import (
     DocumentSummary,
     DocumentDetailResponse,
     DocumentSection,
+    DocumentPdfLinkResponse,
 )
 from api.sessions import session_store
-from api.auth import router as auth_router, get_current_user
+from api.auth import router as auth_router, get_current_user, SECRET_KEY, ALGORITHM
+
+PDF_URL_EXPIRE_SECONDS = int(os.getenv("PDF_URL_EXPIRE_SECONDS", "120"))
 
 # Create database tables
 Base.metadata.create_all(bind=engine)
@@ -102,6 +108,30 @@ def _infer_category(source_file: str) -> str:
     return "Compliance"
 
 
+def _create_pdf_access_token(document_id: str, username: str) -> tuple[str, datetime]:
+    expires_at = datetime.utcnow() + timedelta(seconds=PDF_URL_EXPIRE_SECONDS)
+    payload = {
+        "sub": username,
+        "doc": document_id,
+        "type": "pdf_access",
+        "exp": expires_at,
+    }
+    token = jwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)
+    return token, expires_at
+
+
+def _validate_pdf_access_token(token: str, document_id: str) -> dict:
+    try:
+        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+    except JWTError:
+        raise HTTPException(status_code=401, detail="Invalid or expired PDF access token")
+
+    if payload.get("type") != "pdf_access" or payload.get("doc") != document_id:
+        raise HTTPException(status_code=403, detail="PDF token does not match requested document")
+
+    return payload
+
+
 @app.get("/api/documents", response_model=DocumentListResponse)
 async def list_documents(
     current_user: User = Depends(get_current_user), db: Session = Depends(get_db)
@@ -160,6 +190,7 @@ async def list_documents(
 
 @app.get("/api/documents/{document_id}", response_model=DocumentDetailResponse)
 async def get_document_detail(
+    request: Request,
     document_id: str,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
@@ -206,6 +237,14 @@ async def get_document_detail(
     size = _format_size(file_path.stat().st_size) if file_path else None
     mtime = datetime.fromtimestamp(file_path.stat().st_mtime) if file_path else None
     title = Path(source_file).stem.replace("_", " ").replace("-", " ").title()
+    pdf_url = None
+    pdf_url_expires_at = None
+
+    if file_path:
+        token, expires_at = _create_pdf_access_token(document_id, current_user.username)
+        pdf_url_expires_at = expires_at
+        pdf_url = str(request.url_for("get_document_pdf", document_id=document_id))
+        pdf_url = f"{pdf_url}?token={token}"
 
     return DocumentDetailResponse(
         id=document_id,
@@ -215,7 +254,71 @@ async def get_document_detail(
         pages=max(len(numeric_pages), 1),
         size=size,
         last_modified=mtime,
+        pdf_url=pdf_url,
+        pdf_url_expires_at=pdf_url_expires_at,
         sections=sections,
+    )
+
+
+@app.get("/api/documents/{document_id}/pdf-link", response_model=DocumentPdfLinkResponse)
+async def get_document_pdf_link(
+    request: Request,
+    document_id: str,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Create a short-lived signed URL for original PDF access."""
+    session_store.get_or_create(db, current_user)
+
+    try:
+        company, source_file = _decode_document_id(document_id)
+    except Exception:
+        raise HTTPException(status_code=400, detail="Invalid document id")
+
+    collection = get_or_create_collection(company)
+    rows = collection.get(where={"source_file": source_file})
+    if not (rows.get("ids") or []):
+        raise HTTPException(status_code=404, detail="Document not found")
+
+    file_path = _find_document_file(source_file)
+    if not file_path:
+        raise HTTPException(status_code=404, detail="Original PDF file not found")
+
+    token, expires_at = _create_pdf_access_token(document_id, current_user.username)
+    pdf_url = str(request.url_for("get_document_pdf", document_id=document_id))
+
+    return DocumentPdfLinkResponse(
+        pdf_url=f"{pdf_url}?token={token}",
+        expires_at=expires_at,
+    )
+
+
+@app.get("/api/documents/{document_id}/pdf", name="get_document_pdf")
+async def get_document_pdf(document_id: str, token: str = Query(..., min_length=10)):
+    """Serve original PDF only for valid short-lived signed tokens."""
+    _validate_pdf_access_token(token, document_id)
+
+    try:
+        company, source_file = _decode_document_id(document_id)
+    except Exception:
+        raise HTTPException(status_code=400, detail="Invalid document id")
+
+    collection = get_or_create_collection(company)
+    rows = collection.get(where={"source_file": source_file})
+    if not (rows.get("ids") or []):
+        raise HTTPException(status_code=404, detail="Document not found")
+
+    file_path = _find_document_file(source_file)
+    if not file_path:
+        raise HTTPException(status_code=404, detail="Original PDF file not found")
+
+    return FileResponse(
+        path=file_path,
+        media_type="application/pdf",
+        headers={
+            "Cache-Control": "no-store",
+            "Content-Disposition": f'inline; filename="{source_file}"',
+        },
     )
 
 

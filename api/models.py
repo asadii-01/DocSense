@@ -175,4 +175,13 @@ class DocumentDetailResponse(BaseModel):
     pages: int
     size: Optional[str] = None
     last_modified: Optional[datetime] = None
+    pdf_url: Optional[str] = None
+    pdf_url_expires_at: Optional[datetime] = None
     sections: list[DocumentSection]
+
+
+class DocumentPdfLinkResponse(BaseModel):
+    """Signed short-lived PDF access URL for a document."""
+
+    pdf_url: str
+    expires_at: datetime

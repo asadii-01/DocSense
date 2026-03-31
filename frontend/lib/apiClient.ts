@@ -19,6 +19,7 @@ import type {
   PreferencesResponse,
   DocumentListResponse,
   DocumentDetailResponse,
+  DocumentPdfLinkResponse,
 } from "./types";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
@@ -224,6 +225,15 @@ export async function getDocumentById(
 ): Promise<DocumentDetailResponse> {
   return apiFetch<DocumentDetailResponse>(
     `/api/documents/${encodeURIComponent(documentId)}`
+  );
+}
+
+/** GET /api/documents/{id}/pdf-link - Mint signed PDF URL */
+export async function getDocumentPdfLink(
+  documentId: string
+): Promise<DocumentPdfLinkResponse> {
+  return apiFetch<DocumentPdfLinkResponse>(
+    `/api/documents/${encodeURIComponent(documentId)}/pdf-link`
   );
 }
 
