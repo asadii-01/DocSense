@@ -28,13 +28,20 @@ export default function AssistantPage() {
           api.getCompanies(),
           api.getCurrentUser(),
         ]);
-        setCompanies(companyResp.companies);
+        const availableCompanies = companyResp.companies;
+        setCompanies(availableCompanies);
 
-        if (userResp.selected_company) {
+        if (
+          userResp.selected_company &&
+          availableCompanies.includes(userResp.selected_company)
+        ) {
           setSelectedCompany(userResp.selected_company);
           setActiveDocument({
             name: `${userResp.selected_company} Policy Documents`,
           });
+        } else {
+          setSelectedCompany("");
+          setActiveDocument(null);
         }
       } catch (error) {
         const message =

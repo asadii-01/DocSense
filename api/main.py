@@ -332,6 +332,118 @@ async def reset_session(
     )
 
 
+@app.delete("/api/documents/{document_id}")
+async def delete_document(
+    document_id: str,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Delete a document from a company's collection."""
+    session_store.get_or_create(db, current_user)
+
+    try:
+        company, source_file = _decode_document_id(document_id)
+    except Exception:
+        raise HTTPException(status_code=400, detail="Invalid document id")
+
+    collection = get_or_create_collection(company)
+    
+    # Delete from Chroma collection
+    collection.delete(where={"source_file": source_file})
+    
+    # Delete the physical file if it exists
+    file_path = _find_document_file(source_file)
+    if file_path and file_path.exists():
+        try:
+            file_path.unlink()
+        except Exception as e:
+            # Log but don't fail if file deletion fails
+            print(f"Warning: Could not delete file {file_path}: {e}")
+
+    return {
+        "success": True,
+        "message": f"Document '{Path(source_file).stem}' deleted successfully.",
+    }
+
+
+@app.put("/api/documents/{document_id}")
+async def update_document(
+    document_id: str,
+    request: dict,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Update document metadata (company name or category)."""
+    session_store.get_or_create(db, current_user)
+
+    try:
+        company, source_file = _decode_document_id(document_id)
+    except Exception:
+        raise HTTPException(status_code=400, detail="Invalid document id")
+
+    new_company = request.get("company", company)
+    new_category = request.get("category")
+
+    collection = get_or_create_collection(company)
+    
+    # 1. FETCH EVERYTHING FIRST (Do not put "ids" in the include list)
+    # Including embeddings ensures we don't lose them or force Chroma to recalculate them during a move.
+    rows = collection.get(
+        where={"source_file": source_file}, 
+        include=["documents", "metadatas", "embeddings"] 
+    )
+    
+    ids = rows.get("ids")
+    if not ids:
+        raise HTTPException(status_code=404, detail="Document not found")
+
+    metadatas = rows.get("metadatas") or []
+    documents = rows.get("documents") or []
+    embeddings = rows.get("embeddings")
+
+    # 2. UPDATE METADATA IN MEMORY
+    for i in range(len(metadatas)):
+        if metadatas[i] is None:
+            metadatas[i] = {}
+        if new_category:
+            metadatas[i]["category"] = new_category
+        if new_company != company:
+            metadatas[i]["company"] = new_company
+
+    # 3. APPLY CHANGES TO DATABASE
+    if new_company != company:
+        # Move to new collection
+        new_collection = get_or_create_collection(new_company)
+        
+        # Prepare the data package
+        upsert_kwargs = {
+            "ids": ids,
+            "documents": documents,
+            "metadatas": metadatas,
+        }
+        if embeddings is not None:
+            upsert_kwargs["embeddings"] = embeddings
+            
+        # Copy to the new collection first
+        new_collection.upsert(**upsert_kwargs)
+        
+        # SAFE TO DELETE NOW
+        # We delete by IDs since it's faster and more precise than deleting by where={}
+        collection.delete(ids=ids) 
+        
+    else:
+        # Just update metadata in existing collection
+        # Use .update() instead of .upsert() when only modifying metadata
+        collection.update(
+            ids=ids,
+            metadatas=metadatas
+        )
+
+    return {
+        "success": True,
+        "message": "Document updated successfully.",
+    }
+
 @app.get("/api/health")
 async def health_check():
     """Health check endpoint."""

@@ -226,3 +226,28 @@ export async function getDocumentById(
     `/api/documents/${encodeURIComponent(documentId)}`
   );
 }
+
+/** DELETE /api/documents/{id} - Delete a document/policy */
+export async function deleteDocument(documentId: string): Promise<{ success: boolean; message: string }> {
+  return apiFetch<{ success: boolean; message: string }>(
+    `/api/documents/${encodeURIComponent(documentId)}`,
+    {
+      method: "DELETE",
+    }
+  );
+}
+
+/** PUT /api/documents/{id} - Update a document/policy metadata */
+export async function updateDocument(
+  documentId: string,
+  company: string,
+  category: string
+): Promise<{ success: boolean; message: string }> {
+  return apiFetch<{ success: boolean; message: string }>(
+    `/api/documents/${encodeURIComponent(documentId)}`,
+    {
+      method: "PUT",
+      body: JSON.stringify({ company, category }),
+    }
+  );
+}

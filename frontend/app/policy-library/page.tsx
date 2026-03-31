@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search, Upload, Filter, Grid3X3, List } from "lucide-react";
 import PolicyCard from "../components/PolicyCard";
+import ModifyPolicyModal from "../components/ModifyPolicyModal";
 import * as api from "@/lib/apiClient";
 import { useUploadModal } from "@/app/contexts/UploadModalContext";
 import type { DocumentSummary } from "@/lib/types";
@@ -25,7 +26,12 @@ export default function PolicyLibraryPage() {
   const [documents, setDocuments] = useState<DocumentSummary[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [operationMessage, setOperationMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const [editingDocId, setEditingDocId] = useState<string | null>(null);
+  const [isOperating, setIsOperating] = useState(false);
   const { openModal } = useUploadModal();
+
+  const CATEGORY_OPTIONS = ["Privacy", "Security", "HR", "Compliance", "Legal"];
 
   useEffect(() => {
     const loadDocuments = async () => {
@@ -57,6 +63,70 @@ export default function PolicyLibraryPage() {
       doc.company.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
   });
+
+  const handleDeletePolicy = async (docId: string) => {
+    try {
+      setIsOperating(true);
+      await api.deleteDocument(docId);
+      setDocuments((prev) => prev.filter((d) => d.id !== docId));
+      setOperationMessage({
+        type: "success",
+        text: "Policy deleted successfully.",
+      });
+      setTimeout(() => setOperationMessage(null), 3000);
+    } catch (err) {
+      const errorMsg =
+        err instanceof Error ? err.message : "Failed to delete policy";
+      setOperationMessage({
+        type: "error",
+        text: errorMsg,
+      });
+      setTimeout(() => setOperationMessage(null), 5000);
+    } finally {
+      setIsOperating(false);
+    }
+  };
+
+  const handleModifyPolicy = (docId: string) => {
+    setEditingDocId(docId);
+  };
+
+  const handleSaveModifyPolicy = async (company: string, category: string) => {
+    if (!editingDocId) return;
+
+    try {
+      setIsOperating(true);
+      await api.updateDocument(editingDocId, company, category);
+      
+      // Update local document list
+      setDocuments((prev) =>
+        prev.map((d) =>
+          d.id === editingDocId
+            ? { ...d, company, category }
+            : d
+        )
+      );
+
+      setEditingDocId(null);
+      setOperationMessage({
+        type: "success",
+        text: "Policy updated successfully.",
+      });
+      setTimeout(() => setOperationMessage(null), 3000);
+    } catch (err) {
+      const errorMsg =
+        err instanceof Error ? err.message : "Failed to update policy";
+      setOperationMessage({
+        type: "error",
+        text: errorMsg,
+      });
+      setTimeout(() => setOperationMessage(null), 5000);
+    } finally {
+      setIsOperating(false);
+    }
+  };
+
+  const editingDoc = documents.find((d) => d.id === editingDocId);
 
   return (
     <div className="min-h-screen px-8 lg:px-12 py-8">
@@ -147,6 +217,19 @@ export default function PolicyLibraryPage() {
         <p className="text-sm text-error mb-4">Could not load documents: {error}</p>
       )}
 
+      {/* Operation Message (Success/Error) */}
+      {operationMessage && (
+        <div
+          className={`mb-4 p-3 rounded-lg text-sm font-medium ${
+            operationMessage.type === "success"
+              ? "bg-success-container text-on-success-container"
+              : "bg-error-container text-on-error-container"
+          }`}
+        >
+          {operationMessage.text}
+        </div>
+      )}
+
       {/* Document Grid */}
       <div
         className={
@@ -158,6 +241,7 @@ export default function PolicyLibraryPage() {
         {filteredDocs.map((doc) => (
           <PolicyCard
             key={doc.id}
+            id={doc.id}
             title={doc.title}
             company={doc.company}
             pages={doc.pages}
@@ -166,6 +250,9 @@ export default function PolicyLibraryPage() {
             lastModified={formatLastModified(doc.last_modified)}
             size={doc.size}
             onClick={() => router.push(`/document-viewer?id=${encodeURIComponent(doc.id)}`)}
+            onDelete={handleDeletePolicy}
+            onModify={handleModifyPolicy}
+            categories={CATEGORY_OPTIONS}
           />
         ))}
       </div>
@@ -176,6 +263,19 @@ export default function PolicyLibraryPage() {
             No documents match your search criteria.
           </p>
         </div>
+      )}
+
+      {/* Modify Policy Modal */}
+      {editingDoc && (
+        <ModifyPolicyModal
+          isOpen={!!editingDoc}
+          title={editingDoc.title}
+          currentCompany={editingDoc.company}
+          currentCategory={editingDoc.category}
+          categories={CATEGORY_OPTIONS}
+          onClose={() => setEditingDocId(null)}
+          onSave={handleSaveModifyPolicy}
+        />
       )}
     </div>
   );

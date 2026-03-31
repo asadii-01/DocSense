@@ -5,6 +5,7 @@ Uses sentence-transformers for local embeddings and ChromaDB for persistent stor
 """
 
 import os
+import re
 from pathlib import Path
 from typing import Optional
 
@@ -60,9 +61,11 @@ def _collection_name(company_name: str) -> str:
     name = f"{settings.CHROMA_COLLECTION_PREFIX}_{slug}"
     # Ensure valid chars only
     name = "".join(c if c.isalnum() or c in ("_", "-") else "_" for c in name)
+    name = re.sub(r'[^a-z0-9_-]', '_', name)
     # Enforce length constraints
     name = name[:63] if len(name) > 63 else name
-    return name if len(name) >= 3 else name + "_col"
+    name = name.strip('_-')
+    return name if len(name) >= 3 else f"{name}col".strip('_-')
 
 
 def get_or_create_collection(company_name: str) -> chromadb.Collection:
@@ -101,6 +104,14 @@ def list_collections() -> list[str]:
     for col in collections:
         col_name = col if isinstance(col, str) else col.name
         if col_name.startswith(prefix):
+            # Skip empty collections so deleted companies do not show up in UI.
+            try:
+                collection = client.get_collection(name=col_name)
+                if collection.count() == 0:
+                    continue
+            except Exception:
+                continue
+
             # Convert slug back to title-case
             slug = col_name[len(prefix):]
             readable = slug.replace("_", " ").title()
