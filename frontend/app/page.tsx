@@ -13,7 +13,7 @@ import {
   MdMail,
   MdPublic,
 } from "react-icons/md";
-import { useRouter } from "next/navigation";
+import { redirect, useRouter } from "next/navigation";
 
 export default function LandingPage() {
   const router = useRouter();
@@ -29,10 +29,16 @@ export default function LandingPage() {
           </div>
           <div className="flex items-center gap-4">
             <button
+              onClick={() => router.push("/signup")}
+              className="bg-surface-container-lowest text-primary border border-outline-variant/30 rounded-lg px-6 py-2.5 font-semibold text-sm hover:bg-success-container transition-all"
+            >
+              Sign Up
+            </button>
+            <button
               onClick={() => router.push("/login")}
               className="bg-primary text-on-primary text-sm font-semibold px-6 py-2.5 rounded-lg shadow-sm hover:opacity-90 transition-all"
             >
-              Sign In
+              Login
             </button>
           </div>
         </nav>
@@ -62,7 +68,7 @@ export default function LandingPage() {
                 >
                   Start Free Trial
                 </Link>
-                <button className="bg-surface-container-lowest text-primary border border-outline-variant/30 px-8 py-4 rounded-lg font-bold text-lg flex items-center justify-center gap-2 hover:bg-success-container transition-all">
+                <button className="opacity-30 bg-surface-container-lowest text-primary border border-outline-variant px-8 py-4 rounded-lg font-bold text-lg flex items-center justify-center gap-2 hover:bg-success-container transition-all">
                   <span className="shrink-0">
                     <FaCirclePlay />
                   </span>
@@ -228,7 +234,10 @@ export default function LandingPage() {
                   We've eliminated the friction of traditional compliance
                   management. Experience clarity from the first upload.
                 </p>
-                <button className="bg-primary text-on-primary px-8 py-4 rounded-lg font-bold shadow-[0_12px_32px_rgba(0,33,23,0.12)] hover:translate-y-[-2px] transition-all">
+                <button
+                  onClick={() => redirect("/login")}
+                  className="bg-primary text-on-primary px-8 py-4 rounded-lg font-bold shadow-[0_12px_32px_rgba(0,33,23,0.12)] hover:translate-y-[-2px] transition-all"
+                >
                   Try Now
                 </button>
               </div>

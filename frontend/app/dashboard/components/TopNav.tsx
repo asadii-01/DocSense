@@ -7,15 +7,7 @@ export default function TopNav() {
   const { openModal } = useUploadModal();
 
   return (
-    <header className="h-16 flex items-center justify-between px-8 bg-surface-container-lowest border-b border-outline-variant/15 sticky top-0 z-10 w-full">
-      <div className="flex items-center bg-surface-container-low px-4 py-2 rounded-lg w-96 border border-outline-variant/20 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all">
-        <Search className="w-4 h-4 text-on-surface-variant mr-3" />
-        <input
-          type="text"
-          placeholder="Search policies, reports, or regulations..."
-          className="bg-transparent border-none outline-none text-sm w-full text-on-surface placeholder:text-on-surface-variant/60"
-        />
-      </div>
+    <header className="h-16 flex items-center justify-end px-8 bg-surface-container-lowest border-b border-outline-variant/15 sticky top-0 z-10 w-full">
       <div className="flex items-center gap-4 shrink-0">
         <button
           onClick={() => openModal()}
