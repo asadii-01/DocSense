@@ -1,9 +1,10 @@
 import TopNav from "./components/TopNav";
+import WelcomeHero from "./components/WelcomeHero";
 import StatCards from "./components/StatCards";
-import PostureCard from "./components/PostureCard";
-import ActivityFeed from "./components/ActivityFeed";
-import RecentAnalyses from "./components/RecentAnalyses";
+import RecentDocuments from "./components/RecentDocuments";
 import QuickActions from "./components/QuickActions";
+import CompanyOverview from "./components/CompanyOverview";
+import SystemStatus from "./components/SystemStatus";
 
 export default function DashboardPage() {
   return (
@@ -11,19 +12,9 @@ export default function DashboardPage() {
       <TopNav />
       <div className="flex-1 p-8">
         <div className="max-w-[1400px] mx-auto">
+          {/* Welcome Hero */}
           <div className="mb-8">
-            <h1 className="text-3xl font-headline font-bold text-on-surface">Overview</h1>
-            <p className="text-sm text-on-surface-variant mt-1">Monitor your global compliance posture and recent cognitive analyses.</p>
-          </div>
-          
-          {/* Hero Row: Posture Card + Quick Actions */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 mb-6">
-            <div className="md:col-span-8">
-              <PostureCard />
-            </div>
-            <div className="md:col-span-4 flex flex-col">
-              <QuickActions />
-            </div>
+            <WelcomeHero />
           </div>
 
           {/* Key Metrics Row */}
@@ -31,13 +22,23 @@ export default function DashboardPage() {
             <StatCards />
           </div>
 
-          {/* Activity Row: Recent Analyses + Live Activity */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-            <div className="md:col-span-8 flex flex-col">
-              <RecentAnalyses />
+          {/* Main Content: Quick Actions + Company Overview */}
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 mb-6">
+            <div className="md:col-span-8">
+              <QuickActions />
             </div>
             <div className="md:col-span-4 flex flex-col">
-              <ActivityFeed />
+              <CompanyOverview />
+            </div>
+          </div>
+
+          {/* Bottom Row: Recent Documents + System Status */}
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+            <div className="md:col-span-8 flex flex-col">
+              <RecentDocuments />
+            </div>
+            <div className="md:col-span-4 flex flex-col">
+              <SystemStatus />
             </div>
           </div>
         </div>
