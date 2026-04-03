@@ -6,11 +6,10 @@ Exposes the RAG pipeline as a REST API for the Next.js frontend.
 from pathlib import Path
 import base64
 import os
-import Form
 from datetime import datetime, timedelta
 from typing import Optional
 
-from fastapi import FastAPI, UploadFile, File, Depends, HTTPException, Request, Query
+from fastapi import FastAPI, UploadFile, File, Depends, HTTPException, Request, Query, Form
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from jose import JWTError, jwt

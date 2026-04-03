@@ -37,12 +37,17 @@ def build_prompt() -> ChatPromptTemplate:
     return ChatPromptTemplate.from_messages([
         ("system", settings.SYSTEM_PROMPT),
         MessagesPlaceholder(variable_name="chat_history"),
-        ("human", """Context from policy documents:
-{context}
+        ("human", """Here is the content you need to work with:
 
-Question: {question}
+            <<<BEGIN CONTEXT>>>
+            {context}
+            <<<END CONTEXT>>>
 
-Please provide a thorough answer based only on the context above. Cite specific sections or page numbers where applicable."""),
+            Chat History:
+            {chat_history}
+
+            Question: {question}
+            Now perform the task as instructed above."""),
     ])
 
 
