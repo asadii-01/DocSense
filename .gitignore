@@ -16,7 +16,8 @@ venv/
 *.uvicorn
 
 # Chroma / local DB
-chroma_db/
+chroma_db/*
+!chroma_db/.gitkeep
 *.db
 
 # Node / Next.js
@@ -40,7 +41,8 @@ pnpm-debug.log*
 *.bak
 
 # Static uploads / generated files
-data/user_uploads/
+data/user_uploads/*
+!data/user_uploads/.gitkeep
 
 # Frontend coverage/reports
 coverage/
