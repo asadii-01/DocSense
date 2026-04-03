@@ -6,6 +6,7 @@ Exposes the RAG pipeline as a REST API for the Next.js frontend.
 from pathlib import Path
 import base64
 import os
+import Form
 from datetime import datetime, timedelta
 from typing import Optional
 
@@ -359,12 +360,14 @@ async def select_company(
 @app.post("/api/ingest", response_model=IngestResponse)
 async def ingest_document(
     file: UploadFile = File(...),
-    company_name: Optional[str] = None,
+    company_name: Optional[str] = Form(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
     """Upload and index a PDF document."""
     app_instance = session_store.get_or_create(db, current_user)
+
+    company_name = company_name.strip() if company_name else None
 
     if not file.filename or not file.filename.lower().endswith(".pdf"):
         raise HTTPException(status_code=400, detail="Only PDF files are supported.")
