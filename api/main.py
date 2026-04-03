@@ -9,7 +9,16 @@ import os
 from datetime import datetime, timedelta
 from typing import Optional
 
-from fastapi import FastAPI, UploadFile, File, Depends, HTTPException, Request, Query, Form
+from fastapi import (
+    FastAPI,
+    UploadFile,
+    File,
+    Depends,
+    HTTPException,
+    Request,
+    Query,
+    Form,
+)
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from jose import JWTError, jwt
@@ -89,7 +98,10 @@ def _format_size(size_bytes: int) -> str:
 
 
 def _find_document_file(source_file: str) -> Optional[Path]:
-    for candidate in [settings.UPLOADS_DIR / source_file, settings.PRELOADED_DIR / source_file]:
+    for candidate in [
+        settings.UPLOADS_DIR / source_file,
+        settings.PRELOADED_DIR / source_file,
+    ]:
         if candidate.exists():
             return candidate
     return None
@@ -124,10 +136,14 @@ def _validate_pdf_access_token(token: str, document_id: str) -> dict:
     try:
         payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
     except JWTError:
-        raise HTTPException(status_code=401, detail="Invalid or expired PDF access token")
+        raise HTTPException(
+            status_code=401, detail="Invalid or expired PDF access token"
+        )
 
     if payload.get("type") != "pdf_access" or payload.get("doc") != document_id:
-        raise HTTPException(status_code=403, detail="PDF token does not match requested document")
+        raise HTTPException(
+            status_code=403, detail="PDF token does not match requested document"
+        )
 
     return payload
 
@@ -204,7 +220,9 @@ async def get_document_detail(
         raise HTTPException(status_code=400, detail="Invalid document id")
 
     collection = get_or_create_collection(company)
-    rows = collection.get(where={"source_file": source_file}, include=["documents", "metadatas"])
+    rows = collection.get(
+        where={"source_file": source_file}, include=["documents", "metadatas"]
+    )
     docs = rows.get("documents") or []
     metadatas = rows.get("metadatas") or []
 
@@ -260,7 +278,9 @@ async def get_document_detail(
     )
 
 
-@app.get("/api/documents/{document_id}/pdf-link", response_model=DocumentPdfLinkResponse)
+@app.get(
+    "/api/documents/{document_id}/pdf-link", response_model=DocumentPdfLinkResponse
+)
 async def get_document_pdf_link(
     request: Request,
     document_id: str,
@@ -452,10 +472,10 @@ async def delete_document(
         raise HTTPException(status_code=400, detail="Invalid document id")
 
     collection = get_or_create_collection(company)
-    
+
     # Delete from Chroma collection
     collection.delete(where={"source_file": source_file})
-    
+
     # Delete the physical file if it exists
     file_path = _find_document_file(source_file)
     if file_path and file_path.exists():
@@ -490,14 +510,14 @@ async def update_document(
     new_category = request.get("category")
 
     collection = get_or_create_collection(company)
-    
+
     # 1. FETCH EVERYTHING FIRST (Do not put "ids" in the include list)
     # Including embeddings ensures we don't lose them or force Chroma to recalculate them during a move.
     rows = collection.get(
-        where={"source_file": source_file}, 
-        include=["documents", "metadatas", "embeddings"] 
+        where={"source_file": source_file},
+        include=["documents", "metadatas", "embeddings"],
     )
-    
+
     ids = rows.get("ids")
     if not ids:
         raise HTTPException(status_code=404, detail="Document not found")
@@ -519,7 +539,7 @@ async def update_document(
     if new_company != company:
         # Move to new collection
         new_collection = get_or_create_collection(new_company)
-        
+
         # Prepare the data package
         upsert_kwargs = {
             "ids": ids,
@@ -528,26 +548,24 @@ async def update_document(
         }
         if embeddings is not None:
             upsert_kwargs["embeddings"] = embeddings
-            
+
         # Copy to the new collection first
         new_collection.upsert(**upsert_kwargs)
-        
+
         # SAFE TO DELETE NOW
         # We delete by IDs since it's faster and more precise than deleting by where={}
-        collection.delete(ids=ids) 
-        
+        collection.delete(ids=ids)
+
     else:
         # Just update metadata in existing collection
         # Use .update() instead of .upsert() when only modifying metadata
-        collection.update(
-            ids=ids,
-            metadatas=metadatas
-        )
+        collection.update(ids=ids, metadatas=metadatas)
 
     return {
         "success": True,
         "message": "Document updated successfully.",
     }
+
 
 @app.get("/api/health")
 async def health_check():

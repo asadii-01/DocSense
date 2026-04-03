@@ -74,7 +74,9 @@ export default function CompanyOverview() {
                 <p className="text-sm font-semibold text-on-surface truncate">
                   {company}
                 </p>
-                <p className="text-xs text-on-surface-variant">Knowledge base</p>
+                <p className="text-xs text-on-surface-variant">
+                  Knowledge base
+                </p>
               </div>
               <ArrowRight className="w-4 h-4 text-outline-variant group-hover:text-primary transition-colors shrink-0" />
             </button>
@@ -84,7 +86,9 @@ export default function CompanyOverview() {
 
       <div className="mt-4 pt-4 border-t border-outline-variant/15">
         <p className="text-xs text-on-surface-variant">
-          <span className="font-semibold text-on-surface">{companies.length}</span>{" "}
+          <span className="font-semibold text-on-surface">
+            {companies.length}
+          </span>{" "}
           active knowledge {companies.length === 1 ? "base" : "bases"}
         </p>
       </div>

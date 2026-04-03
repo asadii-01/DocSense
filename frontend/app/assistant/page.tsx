@@ -175,7 +175,10 @@ export default function AssistantPage() {
           </div>
 
           <div className="flex items-center gap-2">
-            <button onClick={handleReset} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium gradient-primary text-on-primary shadow-ambient transition-all hover:shadow-ambient-lg">
+            <button
+              onClick={handleReset}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium gradient-primary text-on-primary shadow-ambient transition-all hover:shadow-ambient-lg"
+            >
               <RotateCcw className="w-3.5 h-3.5" />
               Clear
             </button>
@@ -186,10 +189,7 @@ export default function AssistantPage() {
         <ChatWindow messages={messages} isLoading={isLoading} />
 
         {/* Chat Input */}
-        <ChatInput
-          onSend={handleSend}
-          disabled={isLoading}
-        />
+        <ChatInput onSend={handleSend} disabled={isLoading} />
       </div>
 
       {/* Source Panel */}

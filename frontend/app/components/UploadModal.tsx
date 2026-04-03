@@ -1,14 +1,23 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { X, Upload as UploadIcon, AlertCircle, CheckCircle } from "lucide-react";
+import {
+  X,
+  Upload as UploadIcon,
+  AlertCircle,
+  CheckCircle,
+} from "lucide-react";
 import * as api from "@/lib/apiClient";
 import { useUploadModal } from "@/app/contexts/UploadModalContext";
 
 type MessageType = "success" | "error" | null;
 
 export default function UploadModal() {
-  const { isOpen, closeModal, companyName: defaultCompanyName } = useUploadModal();
+  const {
+    isOpen,
+    closeModal,
+    companyName: defaultCompanyName,
+  } = useUploadModal();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [companyName, setCompanyName] = useState(defaultCompanyName || "");
@@ -51,7 +60,7 @@ export default function UploadModal() {
 
       const response = await api.ingestDocument(
         selectedFile,
-        companyName || undefined
+        companyName || undefined,
       );
 
       if (response.success) {

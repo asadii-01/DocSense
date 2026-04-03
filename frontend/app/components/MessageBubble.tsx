@@ -1,7 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { Bot, User, CheckCircle, ChevronDown, ChevronUp, FileText } from "lucide-react";
+import {
+  Bot,
+  User,
+  CheckCircle,
+  ChevronDown,
+  ChevronUp,
+  FileText,
+} from "lucide-react";
 import type { ChatMessage } from "./ChatWindow";
 
 interface MessageBubbleProps {
@@ -21,9 +28,7 @@ export default function MessageBubble({ message }: MessageBubbleProps) {
       {/* Avatar */}
       <div
         className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
-          isUser
-            ? "bg-secondary text-on-secondary"
-            : "gradient-primary"
+          isUser ? "bg-secondary text-on-secondary" : "gradient-primary"
         }`}
       >
         {isUser ? (

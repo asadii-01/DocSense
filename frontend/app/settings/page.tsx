@@ -57,7 +57,7 @@ export default function SettingsPage() {
         setStatusMessage(
           error instanceof Error
             ? `Failed to load user settings: ${error.message}`
-            : "Failed to load user settings"
+            : "Failed to load user settings",
         );
       } finally {
         setIsLoading(false);
@@ -99,7 +99,7 @@ export default function SettingsPage() {
       setStatusMessage(
         error instanceof Error
           ? `Failed to save profile: ${error.message}`
-          : "Failed to save profile"
+          : "Failed to save profile",
       );
     } finally {
       setIsSaving(false);
@@ -119,7 +119,7 @@ export default function SettingsPage() {
       setStatusMessage(
         error instanceof Error
           ? `Failed to update preference: ${error.message}`
-          : "Failed to update preference"
+          : "Failed to update preference",
       );
     }
   };

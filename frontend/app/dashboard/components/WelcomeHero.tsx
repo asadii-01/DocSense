@@ -62,7 +62,10 @@ export default function WelcomeHero() {
                 {getGreeting()}, {firstName}
               </h1>
               <p className="text-[#95d3ba] mt-2 text-sm">
-                {getDateString()} · {user?.role || "Compliance Analyst"}{user?.company_department ? ` · ${user.company_department}` : ""}
+                {getDateString()} · {user?.role || "Compliance Analyst"}
+                {user?.company_department
+                  ? ` · ${user.company_department}`
+                  : ""}
               </p>
             </>
           )}
@@ -70,10 +73,14 @@ export default function WelcomeHero() {
         {!loading && user && (
           <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-xl px-5 py-3 border border-white/10">
             <div className="w-11 h-11 rounded-full bg-[#b0f0d6] flex items-center justify-center text-[#003527] font-bold text-lg shrink-0">
-              {user.full_name?.[0]?.toUpperCase() || user.username?.[0]?.toUpperCase() || "?"}
+              {user.full_name?.[0]?.toUpperCase() ||
+                user.username?.[0]?.toUpperCase() ||
+                "?"}
             </div>
             <div>
-              <p className="text-white text-sm font-semibold">{user.full_name}</p>
+              <p className="text-white text-sm font-semibold">
+                {user.full_name}
+              </p>
               <p className="text-[#95d3ba] text-xs">{user.email}</p>
             </div>
           </div>

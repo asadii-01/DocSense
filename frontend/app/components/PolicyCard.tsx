@@ -75,7 +75,8 @@ export default function PolicyCard({
 
     if (showMenu) {
       document.addEventListener("mousedown", handleClickOutside);
-      return () => document.removeEventListener("mousedown", handleClickOutside);
+      return () =>
+        document.removeEventListener("mousedown", handleClickOutside);
     }
   }, [showMenu]);
 
@@ -125,7 +126,9 @@ export default function PolicyCard({
                 {title}
               </h4>
               {company && (
-                <p className="text-xs text-on-surface-variant mt-0.5">{company}</p>
+                <p className="text-xs text-on-surface-variant mt-0.5">
+                  {company}
+                </p>
               )}
             </div>
           </div>
@@ -169,7 +172,9 @@ export default function PolicyCard({
             <span
               className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[0.65rem] font-medium ${statusInfo.bgColor} ${statusInfo.textColor}`}
             >
-              <span className={`w-1.5 h-1.5 rounded-full ${statusInfo.dotColor}`} />
+              <span
+                className={`w-1.5 h-1.5 rounded-full ${statusInfo.dotColor}`}
+              />
               {statusInfo.label}
             </span>
           )}
@@ -181,9 +186,7 @@ export default function PolicyCard({
           {pages && (
             <span className="text-[0.65rem] text-outline">{pages} pages</span>
           )}
-          {size && (
-            <span className="text-[0.65rem] text-outline">{size}</span>
-          )}
+          {size && <span className="text-[0.65rem] text-outline">{size}</span>}
         </div>
 
         {/* Last modified */}
@@ -203,7 +206,8 @@ export default function PolicyCard({
               Delete Policy?
             </h3>
             <p className="text-xs text-on-surface-variant mb-6">
-              Are you sure you want to delete "<strong>{title}</strong>"? This action cannot be undone.
+              Are you sure you want to delete "<strong>{title}</strong>"? This
+              action cannot be undone.
             </p>
             <div className="flex gap-3 justify-end">
               <button

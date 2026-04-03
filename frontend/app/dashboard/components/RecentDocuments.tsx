@@ -77,7 +77,8 @@ export default function RecentDocuments() {
             No documents yet
           </p>
           <p className="text-xs text-on-surface-variant max-w-xs">
-            Upload your first document to get started with AI-powered compliance analysis
+            Upload your first document to get started with AI-powered compliance
+            analysis
           </p>
         </div>
       ) : (
@@ -121,7 +122,8 @@ export default function RecentDocuments() {
                             {doc.title}
                           </p>
                           <p className="text-xs text-on-surface-variant">
-                            {doc.company} · {doc.pages} {doc.pages === 1 ? "page" : "pages"}
+                            {doc.company} · {doc.pages}{" "}
+                            {doc.pages === 1 ? "page" : "pages"}
                           </p>
                         </div>
                       </div>

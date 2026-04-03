@@ -10,7 +10,7 @@ interface UploadModalContextType {
 }
 
 const UploadModalContext = createContext<UploadModalContextType | undefined>(
-  undefined
+  undefined,
 );
 
 export function UploadModalProvider({ children }: { children: ReactNode }) {

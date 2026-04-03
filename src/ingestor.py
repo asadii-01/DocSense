@@ -44,9 +44,7 @@ def get_chroma_client() -> chromadb.PersistentClient:
     """Return the singleton ChromaDB persistent client."""
     global _chroma_client
     if _chroma_client is None:
-        _chroma_client = chromadb.PersistentClient(
-            path=str(settings.CHROMA_DB_DIR)
-        )
+        _chroma_client = chromadb.PersistentClient(path=str(settings.CHROMA_DB_DIR))
         print(f"ChromaDB client initialized at: {settings.CHROMA_DB_DIR}")
     return _chroma_client
 
@@ -61,11 +59,11 @@ def _collection_name(company_name: str) -> str:
     name = f"{settings.CHROMA_COLLECTION_PREFIX}_{slug}"
     # Ensure valid chars only
     name = "".join(c if c.isalnum() or c in ("_", "-") else "_" for c in name)
-    name = re.sub(r'[^a-z0-9_-]', '_', name)
+    name = re.sub(r"[^a-z0-9_-]", "_", name)
     # Enforce length constraints
     name = name[:63] if len(name) > 63 else name
-    name = name.strip('_-')
-    return name if len(name) >= 3 else f"{name}col".strip('_-')
+    name = name.strip("_-")
+    return name if len(name) >= 3 else f"{name}col".strip("_-")
 
 
 def get_or_create_collection(company_name: str) -> chromadb.Collection:
@@ -113,7 +111,7 @@ def list_collections() -> list[str]:
                 continue
 
             # Convert slug back to title-case
-            slug = col_name[len(prefix):]
+            slug = col_name[len(prefix) :]
             readable = slug.replace("_", " ").title()
             names.append(readable)
     return sorted(names)
@@ -122,6 +120,7 @@ def list_collections() -> list[str]:
 # ---------------------------------------------------------------------------
 # PDF loading and chunking
 # ---------------------------------------------------------------------------
+
 
 def load_pdf(file_path: str | Path) -> list[Document]:
     """
@@ -175,6 +174,7 @@ def chunk_documents(
 # ChromaDB ingestion
 # ---------------------------------------------------------------------------
 
+
 def add_chunks_to_collection(
     collection: chromadb.Collection,
     chunks: list[Document],
@@ -204,7 +204,9 @@ def add_chunks_to_collection(
     documents = []
 
     for i, chunk in enumerate(chunks):
-        chunk_id = f"{company_name.lower().replace(' ', '_')}_chunk_{existing_count + i}"
+        chunk_id = (
+            f"{company_name.lower().replace(' ', '_')}_chunk_{existing_count + i}"
+        )
         ids.append(chunk_id)
 
         meta = {

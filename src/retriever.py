@@ -56,7 +56,9 @@ def results_to_documents(results: dict) -> list[Document]:
 
     # ChromaDB returns nested lists (one per query); we always send one query
     docs_list = results["documents"][0]
-    meta_list = results["metadatas"][0] if results.get("metadatas") else [{}] * len(docs_list)
+    meta_list = (
+        results["metadatas"][0] if results.get("metadatas") else [{}] * len(docs_list)
+    )
 
     for content, meta in zip(docs_list, meta_list):
         documents.append(Document(page_content=content, metadata=meta))
@@ -82,8 +84,12 @@ def results_to_documents_with_scores(results: dict) -> list[tuple[Document, floa
         return pairs
 
     docs_list = results["documents"][0]
-    meta_list = results["metadatas"][0] if results.get("metadatas") else [{}] * len(docs_list)
-    dist_list = results["distances"][0] if results.get("distances") else [1.0] * len(docs_list)
+    meta_list = (
+        results["metadatas"][0] if results.get("metadatas") else [{}] * len(docs_list)
+    )
+    dist_list = (
+        results["distances"][0] if results.get("distances") else [1.0] * len(docs_list)
+    )
 
     for content, meta, distance in zip(docs_list, meta_list, dist_list):
         doc = Document(page_content=content, metadata=meta)
@@ -142,11 +148,15 @@ def extract_sources(docs: list[Document]) -> list[dict]:
         key = f"{company}:{source_file}:{page}"
         if key not in seen:
             seen.add(key)
-            sources.append({
-                "company": company,
-                "source_file": source_file,
-                "page": page + 1 if isinstance(page, int) and page >= 0 else page,
-                "snippet": doc.page_content[:200] + "..." if len(doc.page_content) > 200 else doc.page_content,
-            })
+            sources.append(
+                {
+                    "company": company,
+                    "source_file": source_file,
+                    "page": page + 1 if isinstance(page, int) and page >= 0 else page,
+                    "snippet": doc.page_content[:200] + "..."
+                    if len(doc.page_content) > 200
+                    else doc.page_content,
+                }
+            )
 
     return sources

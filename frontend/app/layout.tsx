@@ -29,17 +29,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-     <html
-       lang="en"
-       className={`${manrope.variable} ${inter.variable} h-full antialiased`}
-     >
-       <body className="min-h-full flex bg-surface">
-         <UploadModalProvider>
-           <Sidebar />
-           <main className="flex-1 min-h-screen overflow-y-auto">{children}</main>
-           <UploadModal />
-         </UploadModalProvider>
-       </body>
-     </html>
+    <html
+      lang="en"
+      className={`${manrope.variable} ${inter.variable} h-full antialiased`}
+    >
+      <body className="min-h-full flex bg-surface">
+        <UploadModalProvider>
+          <Sidebar />
+          <main className="flex-1 min-h-screen overflow-y-auto">
+            {children}
+          </main>
+          <UploadModal />
+        </UploadModalProvider>
+      </body>
+    </html>
   );
 }

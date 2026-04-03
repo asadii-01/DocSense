@@ -82,7 +82,8 @@ export default function ChatInput({
         </button>
       </div>
       <p className="text-center text-[0.6rem] text-outline mt-2">
-        DocSense AI may produce inaccurate results. Always verify against original documents.
+        DocSense AI may produce inaccurate results. Always verify against
+        original documents.
       </p>
     </div>
   );

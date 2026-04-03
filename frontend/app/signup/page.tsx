@@ -74,12 +74,17 @@ export default function SignupPage() {
 
   const passwordHint = useMemo(() => {
     if (!form.password) return "Must be at least 12 characters with 1 symbol.";
-    if (form.password.length < 12) return "Password should be at least 12 characters.";
-    if (!/[^A-Za-z0-9]/.test(form.password)) return "Include at least one symbol.";
+    if (form.password.length < 12)
+      return "Password should be at least 12 characters.";
+    if (!/[^A-Za-z0-9]/.test(form.password))
+      return "Include at least one symbol.";
     return "Password strength looks good.";
   }, [form.password]);
 
-  function updateField<K extends keyof SignupFormState>(key: K, value: SignupFormState[K]) {
+  function updateField<K extends keyof SignupFormState>(
+    key: K,
+    value: SignupFormState[K],
+  ) {
     setForm((current) => ({ ...current, [key]: value }));
   }
 
@@ -116,7 +121,10 @@ export default function SignupPage() {
         location: form.location.trim() || undefined,
       });
 
-      const token = await login({ username: form.username.trim(), password: form.password });
+      const token = await login({
+        username: form.username.trim(),
+        password: form.password,
+      });
       setAuthToken(token.access_token);
       router.push("/dashboard");
       router.refresh();
@@ -139,7 +147,6 @@ export default function SignupPage() {
       <main className="relative z-10 px-6 py-10 sm:py-[100px]">
         <section className="mx-auto w-full max-w-[1024px] overflow-hidden rounded-lg bg-[#edeef0] shadow-[0_12px_28px_rgba(0,33,23,0.06)] lg:grid lg:grid-cols-[426px_1fr]">
           <aside className="relative bg-primary px-10 py-12 text-white sm:px-16 sm:py-16">
-
             <div className="relative z-10 flex h-full flex-col justify-between gap-16">
               <div>
                 <div className="mb-10 flex items-center gap-3">
@@ -162,19 +169,25 @@ export default function SignupPage() {
                 </h2>
 
                 <p className="mt-8 max-w-[300px] text-lg leading-[1.625] text-[#95d3ba]">
-                  Join the next generation of AI-driven compliance monitoring. Manage risk with the precision of a curated digital arboretum.
+                  Join the next generation of AI-driven compliance monitoring.
+                  Manage risk with the precision of a curated digital arboretum.
                 </p>
               </div>
 
               <div className="relative z-10 rounded-lg border border-[#bfc9c303] bg-[#064e3b29] p-6 backdrop-blur-[3.5px]">
                 <div className="mb-3 flex items-center gap-3 text-[#6ffbbe]">
                   <ShieldCheck className="h-5 w-5" />
-                  <span className="text-xs font-semibold tracking-[0.1em]">TRUSTED SECURITY</span>
+                  <span className="text-xs font-semibold tracking-[0.1em]">
+                    TRUSTED SECURITY
+                  </span>
                 </div>
                 <p className="text-sm leading-6 text-[#80bea6]">
-                  &quot;The visibility Emerald Sentinel provides across our international departments is unprecedented.&quot;
+                  &quot;The visibility Emerald Sentinel provides across our
+                  international departments is unprecedented.&quot;
                 </p>
-                <p className="mt-3 text-xs font-semibold text-white">Executive Director, Global Finance</p>
+                <p className="mt-3 text-xs font-semibold text-white">
+                  Executive Director, Global Finance
+                </p>
               </div>
             </div>
           </aside>
@@ -182,7 +195,9 @@ export default function SignupPage() {
           <section className="bg-white px-6 py-10 sm:px-16 sm:py-16">
             <div className="max-w-[469px]">
               <header>
-                <h3 className="font-heading text-3xl font-bold text-[#191c1e]">Create your account</h3>
+                <h3 className="font-heading text-3xl font-bold text-[#191c1e]">
+                  Create your account
+                </h3>
                 <p className="mt-2 text-base font-medium text-[#404944]">
                   Please provide your professional details to get started.
                 </p>
@@ -271,12 +286,20 @@ export default function SignupPage() {
                         type="button"
                         onClick={() => setShowPassword((current) => !current)}
                         className="absolute right-4 top-1/2 -translate-y-1/2 text-[#bfc9c3]"
-                        aria-label={showPassword ? "Hide password" : "Show password"}
+                        aria-label={
+                          showPassword ? "Hide password" : "Show password"
+                        }
                       >
-                        {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                        {showPassword ? (
+                          <EyeOff className="h-5 w-5" />
+                        ) : (
+                          <Eye className="h-5 w-5" />
+                        )}
                       </button>
                     </div>
-                    <p className="text-[10px] font-medium text-[#707974]">{passwordHint}</p>
+                    <p className="text-[10px] font-medium text-[#707974]">
+                      {passwordHint}
+                    </p>
                   </div>
 
                   <div className="space-y-2 sm:col-span-2">
@@ -284,18 +307,30 @@ export default function SignupPage() {
                     <div className="relative">
                       <FieldInput
                         value={form.confirmPassword}
-                        onChange={(value) => updateField("confirmPassword", value)}
+                        onChange={(value) =>
+                          updateField("confirmPassword", value)
+                        }
                         type={showConfirmPassword ? "text" : "password"}
                         placeholder="............"
                         autoComplete="new-password"
                       />
                       <button
                         type="button"
-                        onClick={() => setShowConfirmPassword((current) => !current)}
+                        onClick={() =>
+                          setShowConfirmPassword((current) => !current)
+                        }
                         className="absolute right-4 top-1/2 -translate-y-1/2 text-[#bfc9c3]"
-                        aria-label={showConfirmPassword ? "Hide password" : "Show password"}
+                        aria-label={
+                          showConfirmPassword
+                            ? "Hide password"
+                            : "Show password"
+                        }
                       >
-                        {showConfirmPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                        {showConfirmPassword ? (
+                          <EyeOff className="h-5 w-5" />
+                        ) : (
+                          <Eye className="h-5 w-5" />
+                        )}
                       </button>
                     </div>
                   </div>
@@ -319,7 +354,10 @@ export default function SignupPage() {
 
                   <div className="flex items-center justify-center gap-2 text-sm text-[#404944]">
                     <span>Already have an account?</span>
-                    <Link href="/login" className="font-semibold text-secondary hover:underline">
+                    <Link
+                      href="/login"
+                      className="font-semibold text-secondary hover:underline"
+                    >
                       Log In
                     </Link>
                   </div>

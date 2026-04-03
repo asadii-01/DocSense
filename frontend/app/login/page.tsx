@@ -62,13 +62,20 @@ export default function LoginPage() {
 
           <div className="rounded-lg border border-[#bfc9c303] bg-white p-8 shadow-[0_12px_28px_rgba(0,33,23,0.06)]">
             <div className="mb-8">
-              <h2 className="font-heading text-[20px] font-bold leading-7 text-[#191c1e]">Log In</h2>
-              <p className="mt-1 text-sm text-[#404944]">Access your compliance dashboard</p>
+              <h2 className="font-heading text-[20px] font-bold leading-7 text-[#191c1e]">
+                Log In
+              </h2>
+              <p className="mt-1 text-sm text-[#404944]">
+                Access your compliance dashboard
+              </p>
             </div>
 
             <form className="space-y-6" onSubmit={handleSubmit}>
               <div className="space-y-2">
-                <label className="text-xs font-semibold tracking-[0.05em] text-[#404944]" htmlFor="auth-username">
+                <label
+                  className="text-xs font-semibold tracking-[0.05em] text-[#404944]"
+                  htmlFor="auth-username"
+                >
                   Username
                 </label>
                 <div className="relative">
@@ -87,10 +94,16 @@ export default function LoginPage() {
 
               <div className="space-y-2 pb-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-semibold tracking-[0.05em] text-[#404944]" htmlFor="auth-password">
+                  <label
+                    className="text-xs font-semibold tracking-[0.05em] text-[#404944]"
+                    htmlFor="auth-password"
+                  >
                     Password
                   </label>
-                  <button type="button" className="text-xs font-semibold text-secondary hover:underline">
+                  <button
+                    type="button"
+                    className="text-xs font-semibold text-secondary hover:underline"
+                  >
                     Forgot Password?
                   </button>
                 </div>
@@ -109,9 +122,15 @@ export default function LoginPage() {
                     type="button"
                     onClick={() => setShowPassword((current) => !current)}
                     className="absolute right-3 top-1/2 -translate-y-1/2 text-[#707974]"
-                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    aria-label={
+                      showPassword ? "Hide password" : "Show password"
+                    }
                   >
-                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    {showPassword ? (
+                      <EyeOff className="h-4 w-4" />
+                    ) : (
+                      <Eye className="h-4 w-4" />
+                    )}
                   </button>
                 </div>
               </div>
@@ -150,7 +169,10 @@ export default function LoginPage() {
 
           <div className="mt-8 flex items-center justify-center gap-1 text-sm text-[#404944]">
             <span>New to the platform?</span>
-            <Link href="/signup" className="font-semibold text-secondary hover:underline">
+            <Link
+              href="/signup"
+              className="font-semibold text-secondary hover:underline"
+            >
               Sign Up
             </Link>
           </div>

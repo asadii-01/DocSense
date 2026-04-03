@@ -2,10 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import {
-  FileText,
-  Download,
-} from "lucide-react";
+import { FileText, Download } from "lucide-react";
 import type { DocumentDetailResponse, DocumentSummary } from "@/lib/types";
 import * as api from "@/lib/apiClient";
 
@@ -19,8 +16,11 @@ export default function DocumentViewerPage() {
   const searchParams = useSearchParams();
   const documentId = searchParams.get("id");
   const [documents, setDocuments] = useState<DocumentSummary[]>([]);
-  const [selectedDocumentId, setSelectedDocumentId] = useState<string | null>(null);
-  const [documentData, setDocumentData] = useState<DocumentDetailResponse | null>(null);
+  const [selectedDocumentId, setSelectedDocumentId] = useState<string | null>(
+    null,
+  );
+  const [documentData, setDocumentData] =
+    useState<DocumentDetailResponse | null>(null);
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
   const [iframeRetryUsed, setIframeRetryUsed] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
@@ -55,7 +55,9 @@ export default function DocumentViewerPage() {
         }
         setError(null);
       } catch (err) {
-        setError(err instanceof Error ? err.message : "Failed to load document");
+        setError(
+          err instanceof Error ? err.message : "Failed to load document",
+        );
       } finally {
         setIsLoading(false);
       }
@@ -84,7 +86,9 @@ export default function DocumentViewerPage() {
 
         setError(null);
       } catch (err) {
-        setError(err instanceof Error ? err.message : "Failed to load document");
+        setError(
+          err instanceof Error ? err.message : "Failed to load document",
+        );
       } finally {
         setIsLoading(false);
       }
@@ -122,7 +126,9 @@ export default function DocumentViewerPage() {
                 {documentData?.source_file || "No document selected"}
               </h2>
               <p className="text-[0.65rem] text-on-surface-variant">
-                {documentData?.pages ?? 1} Pages • {documentData?.size || "Unknown"} • {documentData?.company || "Unknown"}
+                {documentData?.pages ?? 1} Pages •{" "}
+                {documentData?.size || "Unknown"} •{" "}
+                {documentData?.company || "Unknown"}
               </p>
             </div>
           </div>
@@ -163,10 +169,20 @@ export default function DocumentViewerPage() {
         {/* Document Content */}
         <div className="flex-1 overflow-y-auto bg-surface-container-low p-6 lg:p-8">
           <div className="max-w-5xl mx-auto bg-surface-container-lowest rounded-xl shadow-ambient p-4 lg:p-6 min-h-[70vh]">
-            {isLoading && <p className="text-sm text-on-surface-variant">Loading document...</p>}
-            {error && <p className="text-sm text-error">Could not load document: {error}</p>}
+            {isLoading && (
+              <p className="text-sm text-on-surface-variant">
+                Loading document...
+              </p>
+            )}
+            {error && (
+              <p className="text-sm text-error">
+                Could not load document: {error}
+              </p>
+            )}
             {!isLoading && !error && !selectedDocumentId && (
-              <p className="text-sm text-on-surface-variant">Select a document to begin preview.</p>
+              <p className="text-sm text-on-surface-variant">
+                Select a document to begin preview.
+              </p>
             )}
             {!isLoading && !error && documentData && pdfUrl && (
               <>
@@ -196,10 +212,22 @@ export default function DocumentViewerPage() {
             Document Info
           </h3>
           <div className="space-y-2 text-xs text-on-surface-variant">
-            <p><span className="text-on-surface font-medium">Company:</span> {documentData?.company || "Unknown"}</p>
-            <p><span className="text-on-surface font-medium">Pages:</span> {documentData?.pages ?? 1}</p>
-            <p><span className="text-on-surface font-medium">Size:</span> {documentData?.size || "Unknown"}</p>
-            <p><span className="text-on-surface font-medium">Source:</span> {documentData?.source_file || "Unknown"}</p>
+            <p>
+              <span className="text-on-surface font-medium">Company:</span>{" "}
+              {documentData?.company || "Unknown"}
+            </p>
+            <p>
+              <span className="text-on-surface font-medium">Pages:</span>{" "}
+              {documentData?.pages ?? 1}
+            </p>
+            <p>
+              <span className="text-on-surface font-medium">Size:</span>{" "}
+              {documentData?.size || "Unknown"}
+            </p>
+            <p>
+              <span className="text-on-surface font-medium">Source:</span>{" "}
+              {documentData?.source_file || "Unknown"}
+            </p>
           </div>
         </div>
       </aside>

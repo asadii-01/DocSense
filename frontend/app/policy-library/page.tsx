@@ -9,7 +9,14 @@ import * as api from "@/lib/apiClient";
 import { useUploadModal } from "@/app/contexts/UploadModalContext";
 import type { DocumentSummary } from "@/lib/types";
 
-const STATIC_CATEGORIES = ["All", "Privacy", "Security", "HR", "Compliance", "Legal"];
+const STATIC_CATEGORIES = [
+  "All",
+  "Privacy",
+  "Security",
+  "HR",
+  "Compliance",
+  "Legal",
+];
 
 function formatLastModified(value?: string): string {
   if (!value) return "Unknown";
@@ -26,7 +33,10 @@ export default function PolicyLibraryPage() {
   const [documents, setDocuments] = useState<DocumentSummary[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [operationMessage, setOperationMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const [operationMessage, setOperationMessage] = useState<{
+    type: "success" | "error";
+    text: string;
+  } | null>(null);
   const [editingDocId, setEditingDocId] = useState<string | null>(null);
   const [isOperating, setIsOperating] = useState(false);
   const { openModal } = useUploadModal();
@@ -41,7 +51,9 @@ export default function PolicyLibraryPage() {
         setDocuments(response.documents);
         setError(null);
       } catch (err) {
-        setError(err instanceof Error ? err.message : "Failed to load documents");
+        setError(
+          err instanceof Error ? err.message : "Failed to load documents",
+        );
       } finally {
         setIsLoading(false);
       }
@@ -97,14 +109,12 @@ export default function PolicyLibraryPage() {
     try {
       setIsOperating(true);
       await api.updateDocument(editingDocId, company, category);
-      
+
       // Update local document list
       setDocuments((prev) =>
         prev.map((d) =>
-          d.id === editingDocId
-            ? { ...d, company, category }
-            : d
-        )
+          d.id === editingDocId ? { ...d, company, category } : d,
+        ),
       );
 
       setEditingDocId(null);
@@ -197,7 +207,7 @@ export default function PolicyLibraryPage() {
         </div>
 
         {/* Upload */}
-        <button 
+        <button
           className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg gradient-primary text-on-primary text-sm font-medium shadow-ambient hover:shadow-ambient-lg transition-all duration-200"
           onClick={() => openModal()}
         >
@@ -214,7 +224,9 @@ export default function PolicyLibraryPage() {
       </p>
 
       {error && (
-        <p className="text-sm text-error mb-4">Could not load documents: {error}</p>
+        <p className="text-sm text-error mb-4">
+          Could not load documents: {error}
+        </p>
       )}
 
       {/* Operation Message (Success/Error) */}
@@ -249,7 +261,9 @@ export default function PolicyLibraryPage() {
             category={doc.category}
             lastModified={formatLastModified(doc.last_modified)}
             size={doc.size}
-            onClick={() => router.push(`/document-viewer?id=${encodeURIComponent(doc.id)}`)}
+            onClick={() =>
+              router.push(`/document-viewer?id=${encodeURIComponent(doc.id)}`)
+            }
             onDelete={handleDeletePolicy}
             onModify={handleModifyPolicy}
             categories={CATEGORY_OPTIONS}

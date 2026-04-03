@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import Link from "next/link";
 import { FaCirclePlay } from "react-icons/fa6";

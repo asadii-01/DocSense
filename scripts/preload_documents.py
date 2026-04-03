@@ -9,13 +9,12 @@ Usage:
 import sys
 from pathlib import Path
 
-# Add project root to path
-project_root = Path(__file__).parent.parent
-sys.path.insert(0, str(project_root))
-
 from src.config import settings
 from src.ingestor import ingest_pdf, list_collections, get_or_create_collection
 
+# Add project root to path
+project_root = Path(__file__).parent.parent
+sys.path.insert(0, str(project_root))
 
 # Pre-loaded company documents
 PRELOADED_DOCUMENTS = {
@@ -71,7 +70,9 @@ def preload_all():
             fail_count += 1
 
     print()
-    print(f"📊 Results: {success_count} indexed, {skip_count} skipped, {fail_count} failed")
+    print(
+        f"📊 Results: {success_count} indexed, {skip_count} skipped, {fail_count} failed"
+    )
 
 
 if __name__ == "__main__":

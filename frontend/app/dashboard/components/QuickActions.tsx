@@ -11,7 +11,8 @@ export default function QuickActions() {
   const actions = [
     {
       title: "Upload Document",
-      description: "Index a new PDF into the knowledge base for instant AI analysis",
+      description:
+        "Index a new PDF into the knowledge base for instant AI analysis",
       icon: Upload,
       gradient: true,
       onClick: () => openModal(),
@@ -66,9 +67,7 @@ export default function QuickActions() {
               >
                 <Icon
                   className={`w-8 h-8 ${
-                    action.gradient
-                      ? "text-[#b0f0d6]"
-                      : "text-primary"
+                    action.gradient ? "text-[#b0f0d6]" : "text-primary"
                   }`}
                 />
               </div>

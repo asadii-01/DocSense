@@ -114,8 +114,8 @@ export default function SystemStatus() {
           loading
             ? "bg-surface-container"
             : isHealthy
-            ? "bg-success-container/50"
-            : "bg-error-container/50"
+              ? "bg-success-container/50"
+              : "bg-error-container/50"
         }`}
       >
         {loading ? (

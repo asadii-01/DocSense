@@ -5,13 +5,11 @@ Manages company selection, document ingestion, and query routing.
 Uses ChromaDB for persistent vector storage and sentence-transformers for embeddings.
 """
 
-import os
 from pathlib import Path
 from typing import Optional
 
 import chromadb
 
-from src.config import settings
 from src.ingestor import (
     ingest_pdf,
     get_or_create_collection,
@@ -90,7 +88,9 @@ class DocSenseApp:
         self.reset_memory()
         return True
 
-    def ingest_document(self, file_path: str | Path, company_name: Optional[str] = None) -> str:
+    def ingest_document(
+        self, file_path: str | Path, company_name: Optional[str] = None
+    ) -> str:
         """
         Ingest a user-uploaded PDF document into ChromaDB.
 

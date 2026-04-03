@@ -8,6 +8,7 @@ from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnablePassthrough, RunnableLambda
 from langchain_classic.memory import ConversationBufferWindowMemory
+from langchain_core.messages import messages_to_dict, messages_from_dict
 
 from src.config import settings
 
@@ -34,10 +35,13 @@ def get_memory() -> ConversationBufferWindowMemory:
 
 def build_prompt() -> ChatPromptTemplate:
     """Build the RAG chat prompt template."""
-    return ChatPromptTemplate.from_messages([
-        ("system", settings.SYSTEM_PROMPT),
-        MessagesPlaceholder(variable_name="chat_history"),
-        ("human", """Here is the content you need to work with:
+    return ChatPromptTemplate.from_messages(
+        [
+            ("system", settings.SYSTEM_PROMPT),
+            MessagesPlaceholder(variable_name="chat_history"),
+            (
+                "human",
+                """Here is the content you need to work with:
 
             <<<BEGIN CONTEXT>>>
             {context}
@@ -47,8 +51,10 @@ def build_prompt() -> ChatPromptTemplate:
             {chat_history}
 
             Question: {question}
-            Now perform the task as instructed above."""),
-    ])
+            Now perform the task as instructed above.""",
+            ),
+        ]
+    )
 
 
 def build_rag_chain(context_retriever_fn, memory: ConversationBufferWindowMemory):
@@ -110,10 +116,12 @@ def run_chain(
 
     return answer
 
-from langchain_core.messages import messages_to_dict, messages_from_dict
+
 def dump_memory_to_dict(memory: ConversationBufferWindowMemory) -> list[dict]:
     """Serialize the conversation memory."""
     return messages_to_dict(memory.chat_memory.messages)
+
+
 def load_memory_from_dict(messages_dict: list[dict]) -> ConversationBufferWindowMemory:
     """Deserialize the conversation memory."""
     memory = get_memory()
