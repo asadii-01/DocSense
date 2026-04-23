@@ -11,7 +11,7 @@ from typing import Optional
 
 import chromadb
 from sentence_transformers import SentenceTransformer
-from langchain_community.document_loaders import PyPDFLoader
+from langchain_community.document_loaders import PyMuPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_core.documents import Document
 
@@ -133,7 +133,7 @@ def load_pdf(file_path: str | Path) -> list[Document]:
         List of Document objects with page content and metadata.
     """
     file_path = str(file_path)
-    loader = PyPDFLoader(file_path)
+    loader = PyMuPDFLoader(file_path)
     documents = loader.load()
 
     # Enrich metadata
